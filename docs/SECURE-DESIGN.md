@@ -219,3 +219,36 @@ Kalli-Seite von Gnotchis G61 (`~/Coding/Gnotchi/docs/SECURE-DESIGN.md`, Spezifik
   laufende Erfassung (jetzt Existenzprüfung vorher); Timer-Widget zeigte nach Mitternacht die Summe vom Vortag; Status
   wurde bei jedem Tastendruck im Kommentar neu geschrieben und das Widget neu geladen (jetzt nur bei Änderung).
   osv, Swift-Advisories, gitleaks sauber.
+
+### K5 – Wetter-Widget: erster Netzzugang der Widget-Erweiterung (neu, 2026-12-01, Entwurf vor dem Code, Entscheidung offen)
+
+- **Anlass:** Michael 01.12.: Uhr, Wetter und Systemwerte als Kalli-Widgets (nicht in Punkti). Uhr und Systemwerte
+  brauchen nichts Neues (kein Netz, keine Dateien; Systemwerte lesen nur Zähler des Macs). Wetter braucht Daten von
+  außen, also bekäme die Widget-Erweiterung erstmals `com.apple.security.network.client` (nur ausgehend).
+- **Was abfließt (gemessen 01.12., Anfrage an einen eigenen Empfänger auf 127.0.0.1, gleiche `URLSession` wie im
+  Widget):** IP-Adresse (zwangsläufig), Ortsname bzw. Koordinaten, dazu von selbst `User-Agent: <Programm> (Version)
+  CFNetwork/3896.200.61 Darwin/27.2.0` und `Accept-Language: de-DE`. Keine Kennung, kein Cookie.
+- **Gegenmaßnahmen im Entwurf:** eigene, flüchtige Sitzung (`URLSessionConfiguration.ephemeral`: kein Cookie, kein
+  Cache auf Platte); `User-Agent: Kalli` ohne Version, ohne `Accept-Language`; nur HTTPS; Koordinaten auf zwei
+  Nachkommastellen (~1 km) – ohnehin nur die Stadtmitte; Ort einmal suchen und merken, danach nur noch Wetterabrufe;
+  höchstens ein Abruf je Stunde; Antwort ≤ 64 KB, strenge Dekodierung, Fehler → letzter Stand oder „Kein Wetter“.
+- **Ort:** wie Punkti als Text in der Widget-Einstellung (Vorgabe München). **Kein Standortzugriff** – nicht nötig,
+  und die Erweiterung bekommt damit nichts über den echten Aufenthaltsort.
+- **Optionen für Michael:** A) Open-Meteo wie Punkti (OpenMeteo GmbH, Schweiz; kein Schlüssel, kein Konto;
+  Datenschutzseite sagt nicht eindeutig, ob API-Anfragen mit IP protokolliert werden – Konfidenz mittel).
+  B) Apple WeatherKit (Apple bekommt IP + Koordinaten; WeatherKit im Developer-Portal für `com.kalli.app`
+  freischalten; Apple-Wetter-Hinweis im Widget Pflicht). C) Kein Wetter in Kalli.
+- **Bedrohungsmodell (STRIDE kurz):** Spoofing/Tampering – nur HTTPS, feste Hosts, Werte begrenzt (Temperatur
+  −99…99). Information Disclosure – siehe oben, der Rest bleibt beim Ort. DoS – Zeitlimit 15 s, Größenlimit.
+  Elevation – keine; Netz bekommt nur die Erweiterung, deren Kalender-/Erinnerungsdaten gehen nirgends hin (Prüfung
+  am Mitschnitt nach dem Bau: Ziele nur die Wetter-Hosts).
+- **Entscheidung (Michael 01.12.):** A, Open-Meteo. Gebaut wie oben.
+- **Gemessen nach dem Bau (01.12.):** Anfragekopf mit derselben Sitzungs-Einstellung an einen eigenen Empfänger:
+  nur `User-Agent: Kalli`, `Accept-Language: de`, `Accept`, `Accept-Encoding` – keine Programm- oder macOS-Version.
+  Widget auf dem Schreibtisch zeigt echte Daten (München, nach Umstellen Gilching). `nettop`: Erweiterung empfing
+  11,5 KB, sendete 5,3 KB (zwei Abrufe). Widget-Katalog nutzt Beispieldaten (kein Abruf beim Durchblättern).
+  **Noch offen:** Ziel-Hosts am Paketmitschnitt (`sudo tcpdump -k`, braucht Michaels Passwort); `lsof`/`nettop`
+  ohne Administratorrechte erfassen die Verbindungen unter einer Sekunde nicht mit Gegenstelle.
+- **Prüfung (01.12.):** `/code-audit` (Default): drei Funde behoben – alter Wetterstand ohne Netz unbegrenzt gezeigt
+  (jetzt höchstens 6 h), Prozessor-Tickzähler (32 Bit) beim Überlauf falsch, „1000 KB“ statt „1,0 MB“. osv,
+  Swift-Advisories (Sparkle-Pin sauber), gitleaks sauber.

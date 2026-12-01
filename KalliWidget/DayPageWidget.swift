@@ -7,6 +7,9 @@ struct KalliWidgets: WidgetBundle {
     var body: some Widget {
         DayPageWidget()
         TimerWidget()
+        ClockWidget()
+        WeatherWidget()
+        SystemWidget()
     }
 }
 

@@ -18,7 +18,13 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ---
 
-## Neu in 0.23: Zeiterfassung als Widget, Tagesblatt zum Bedienen
+## Neu in 0.24: Uhr, Wetter und Systemwerte als Widget
+
+Drei neue Widgets im selben Glas-Look wie das Tagesblatt. Die Uhr zeigt Stunde und Minute in LED-Ziffern, außen wandert die Sekunde durch einen Ring aus Punkten. Das Wetter zeigt Temperatur, Wetterlage sowie Höchst- und Tiefstwert, in der mittleren Größe dazu die nächsten fünf Tage. Den Ort tippst du selbst ein, Kalli fragt nicht nach deinem Standort. Die Daten kommen von Open-Meteo, der Dienst erfährt nur den Ort und deine IP-Adresse. Die Systemwerte zeigen, wie ausgelastet dein Mac ist: Prozessor, Arbeitsspeicher, freier Speicherplatz und was gerade durchs Netz geht.
+
+---
+
+## Seit 0.23: Zeiterfassung als Widget, Tagesblatt zum Bedienen
 
 Kalli hat ein zweites Widget: die Zeiterfassung. Es zeigt das laufende Projekt, die Zeit läuft im Widget mit, und du pausierst oder stoppst direkt auf dem Schreibtisch. In der mittleren Größe startest du eins deiner drei zuletzt genutzten Projekte mit einem Klick und siehst, was heute zusammengekommen ist. Auch das Tagesblatt lässt sich jetzt bedienen: Aufgaben hakst du im Widget ab, mit dem Plus legst du eine neue an, und ein Klick auf einen Termin zeigt in Apple Kalender seine Woche. Die Knöpfe sprechen über einen gemeinsamen Ordner mit Kalli, den nur Kalli und seine Widgets erreichen, nicht über Links, die auch eine Webseite öffnen könnte.
 
@@ -148,7 +154,8 @@ Kalli legt keine Termine an und ändert keine. Es gibt keine Zeitzonen und keine
 
 - Kalender liest Kalli nur. Bei Erinnerungen setzt es das Häkchen und legt über das Plus neue an. Beides passiert nur, wenn du klickst.
 - Es gibt keinen Server, keine Analyse und keine Kennungen.
-- Den einzigen Netzwerkzugriff, die Suche nach Updates bei GitHub, erlaubst du beim ersten Mal selbst. Sagst du nein, geht nichts ins Netz.
+- Die Suche nach Updates bei GitHub erlaubst du beim ersten Mal selbst. Sagst du nein, geht dafür nichts ins Netz.
+- Legst du das Wetter-Widget auf den Schreibtisch, fragt es etwa einmal pro Stunde bei Open-Meteo nach dem Wetter. Der Dienst erfährt den Ort, den du eingibst, und deine IP-Adresse, sonst nichts.
 - Läuft Gnotchi, erfährt es von Kalli nur, dass ein Update bereitliegt, mit Name und Versionsnummer. Das bleibt auf deinem Mac.
 - Für die Notch bekommt Gnotchi den nächsten Termin: Titel, Beginn und Farbe. Beide Apps prüfen vorher, ob die andere echt ist. Andere Programme lesen nicht mit, und Gnotchi speichert nichts.
 

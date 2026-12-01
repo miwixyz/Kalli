@@ -3,8 +3,8 @@
 <plist version="1.0">
 <dict>
 	<!-- Widget „Kalenderblatt“ (2026-11-26). WidgetKit verlangt die Sandbox, auch wenn Kalli
-	     selbst ohne läuft. Dazu nur lesender Zugriff auf Kalender und Erinnerungen: kein Netz,
-	     keine Dateien. Die Erlaubnis erteilt der Nutzer der App Kalli; das Widget kann nicht fragen. -->
+	     selbst ohne läuft. Dazu nur lesender Zugriff auf Kalender und Erinnerungen, keine Dateien.
+	     Netz nur fürs Wetter (unten, K5). Die Erlaubnis erteilt der Nutzer der App Kalli; das Widget kann nicht fragen. -->
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
 	<key>com.apple.security.personal-information.calendars</key>
@@ -16,5 +16,9 @@
 	<array>
 		<string>LTKJ6Z2VYB.com.kalli.app</string>
 	</array>
+	<!-- Netz nur ausgehend, nur für das Wetter-Widget (K5, 2026-12-01, Michael: Open-Meteo). Ort als Text, kein
+	     Standort. Kalender- und Erinnerungsdaten gehen nirgends hin (Mitschnitt in K5). -->
+	<key>com.apple.security.network.client</key>
+	<true/>
 </dict>
 </plist>

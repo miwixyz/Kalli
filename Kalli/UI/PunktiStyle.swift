@@ -61,6 +61,10 @@ struct PunktiDotRing: View {
     var count: Int = 30
     var emphasisEvery: Int = 7
     var tailLength: Double = 3
+    /// Datum: vergangene Tage bleiben schwach gefüllt. Uhr: aus.
+    var filledBefore: Bool = true
+    /// Wetter: Stunden mit Regen leuchten stärker.
+    var marked: Set<Int> = []
 
     var body: some View {
         Canvas { ctx, size in
@@ -81,8 +85,9 @@ struct PunktiDotRing: View {
                 if d < 0 { d += n }
                 let t = d < tailLength ? pow(1 - d / tailLength, 2) : 0
                 var base = big ? 0.40 : 0.16
-                if Double(i) < position { base = max(base, big ? 0.55 : 0.38) }
-                let r = s * (big ? 0.015 : 0.0095) * (1 + 0.9 * t)
+                if filledBefore && Double(i) < position { base = max(base, big ? 0.55 : 0.38) }
+                if marked.contains(i) { base = max(base, 0.80) }
+                let r = s * (big ? 0.015 : 0.0095) * (marked.contains(i) ? 1.35 : 1) * (1 + 0.9 * t)
                 ctx.fill(dot(point(Double(i)), r), with: .color(color.opacity(base + (1 - base) * t)))
             }
             let head = point(position)

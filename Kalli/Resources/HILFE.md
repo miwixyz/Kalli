@@ -519,6 +519,23 @@ beide sind ausgereifter und werden gepflegt.
   Bleibt er bestehen, fehlt vermutlich die Schreibberechtigung für Erinnerungen
   (Systemeinstellungen → Datenschutz & Sicherheit → Erinnerungen).
 
+## Widgets „Uhr“, „Wetter“ und „Systemwerte“ (ab 0.24)
+
+Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** → **Uhr**, **Wetter** oder **Systemwerte**.
+
+- **Uhr** (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, die Sekunde wandert außen im Punktering. Wie oft
+  das Widget neu gezeichnet wird, entscheidet macOS; die Sekunde springt deshalb meist in Schritten von etwa zwei
+  Sekunden.
+- **Wetter** (Klein, Mittel): Temperatur, Ort, Wetterlage, Höchst- und Tiefstwert. Der Ring zeigt die Stunden des
+  Tages, Stunden mit Regen leuchten stärker. Mittel zeigt dazu die nächsten fünf Tage.
+  - **Ort ändern:** Rechtsklick aufs Widget → **„Wetter“ bearbeiten** → Ort eintippen (Vorgabe München).
+  - Die Daten kommen von **Open-Meteo**, etwa einmal pro Stunde. Open-Meteo bekommt dabei den Ortsnamen, die
+    Koordinaten der Ortsmitte und deine IP-Adresse. Kalli fragt nicht nach deinem Standort. Ohne Netz zeigt das
+    Widget den letzten Stand (höchstens sechs Stunden alt) oder „Kein Wetter“.
+- **Systemwerte** (Klein, Mittel): Prozessorlast, belegter Arbeitsspeicher (wie „Benutzter Speicher“ in der
+  Aktivitätsanzeige), freier Speicherplatz auf dem Startvolume (wie im Finder, mit löschbaren Daten) und
+  Netzwerk-Durchsatz, jede Minute neu. Temperatur und Lüfter gibt macOS einem Widget nicht.
+
 ## Widget „Zeiterfassung“ (ab 0.23)
 
 Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** → **Zeiterfassung**, Größe Klein oder Mittel.

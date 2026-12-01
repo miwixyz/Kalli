@@ -2,6 +2,38 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.24.0] — 2026-12-01
+
+Drei neue Widgets im Glas-Look: Uhr, Wetter und Systemwerte.
+
+### Neu
+
+- **Widget „Uhr“** (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, außen wandert die Sekunde als Punkt
+  durch einen Ring aus 60 Punkten. Wie oft macOS ein Widget neu zeichnet, entscheidet das System; die Sekunde springt
+  deshalb meist in Schritten von etwa zwei Sekunden.
+- **Widget „Wetter“** (Klein, Mittel): Temperatur, Ort, Wetterlage, Höchst- und Tiefstwert, im Ring die Stunden des
+  Tages, Stunden mit Regen leuchten stärker. Mittel zeigt dazu die nächsten fünf Tage. Den Ort tippst du in der
+  Widget-Einstellung ein (Rechtsklick aufs Widget → „Wetter bearbeiten“), Kalli fragt nicht nach deinem Standort. Die
+  Daten kommen von Open-Meteo, etwa einmal pro Stunde.
+- **Widget „Systemwerte“** (Klein, Mittel): Prozessorlast, belegter Arbeitsspeicher, freier Speicherplatz und
+  Netzwerk-Durchsatz dieses Macs, jede Minute neu. Eigene Spielart des Glas-Looks: vier Glas-Kacheln mit großen
+  LED-Zahlen und einem Punkte-Pegel darunter; beim Netz zeigt der Pegel logarithmisch, wie viel gerade durchgeht. Temperatur und Lüfter gibt macOS einem Widget nicht.
+
+### Datenschutz
+
+- Das Wetter-Widget ist nach der Update-Prüfung und dem (ab Werk ausgeschalteten) Briefkasten der dritte Netzzugriff.
+  Open-Meteo bekommt den Ortsnamen, die Koordinaten der Ortsmitte und deine IP-Adresse, sonst nichts: keine Kennung,
+  keine Version, keine Termine. Ohne Wetter-Widget auf dem Schreibtisch geht nichts dorthin, auch das Durchblättern
+  der Widget-Auswahl nicht.
+
+### Intern
+
+- Nur die Widget-Erweiterung bekommt Netz (ausgehend), für das Wetter. Flüchtige Sitzung ohne Cookies und
+  Zwischenspeicher, `User-Agent: Kalli` ohne Version, Koordinaten auf zwei Nachkommastellen, Antworten streng gelesen
+  und auf 64 KB begrenzt (K5 in `docs/SECURE-DESIGN.md`).
+- Systemwerte aus Mach-Zählern und Schnittstellenzählern, „Benutzter Speicher“ wie die Aktivitätsanzeige; Netz zählt
+  nur echte Netzwerkkarten (`en…`), kein VPN doppelt. Reine Logik in `Systemwerte.swift` und `Wetter.swift`, mit Tests.
+
 ## [0.23.0] — 2026-12-01
 
 Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.

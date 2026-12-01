@@ -17,8 +17,9 @@ Gewährleistung** bereitgestellt.
 ## Datenschutz
 
 **Kein Server, keine Analyse, keine Absturzberichte an Dritte, keine Werbung,
-keine Kennungen.** Es gibt genau **einen** Netzwerkzugriff, und der ist unten
-vollständig beschrieben: die Update-Prüfung.
+keine Kennungen.** Netzwerkzugriffe gibt es drei, alle unten vollständig beschrieben:
+die Update-Prüfung, den Briefkasten fürs Schreibtischgerät (ab Werk aus) und das
+Wetter-Widget (nur wenn du es auf den Schreibtisch legst, ab 0.24.0).
 
 > Bis Version 0.3.1 stand hier „Kalli sendet nichts". Mit der eingebauten
 > Update-Funktion (ab 0.4.0) wäre dieser Satz **falsch** geworden. Er ist
@@ -32,9 +33,11 @@ Was Kalli liest:
 | Erinnerungen (EventKit) | lesen, Erledigt-Kennzeichen setzen **und** neue Erinnerungen anlegen (ab 0.10.0, ab 0.16.0 auch über Gnotchis Schnelleingabe) | Aufgaben anzeigen, abhaken und über das „+“ neu anlegen |
 | Gnotchi, Schnelleingabe (nur auf diesem Mac, ab 0.16.0) | **empfangen** über dieselbe geprüfte Verbindung wie der Termin, nur von einem echten, signierten Gnotchi | Termin oder Erinnerung anlegen, die du in Gnotchi eintippst (Titel, Zeitpunkt, Art, dringend). Kalli prüft jede Anfrage selbst und löscht per ⌘Z nur einen Eintrag, der in den letzten 30 Sekunden über diesen Weg entstand. Nichts davon wird gespeichert oder protokolliert außer dem Eintrag selbst |
 | Briefkasten fürs Schreibtischgerät (Netz, ab 0.17.0) | **senden**, nur wenn du „Schreibtischgerät“ einschaltest und eine eigene Adresse samt Schlüssel einträgst (ab Werk aus) | den nächsten Termin auf einem Gerät am Schreibtisch zeigen. Gesendet werden nur Titel (höchstens 40 Zeichen) und Beginn, per HTTPS an die Adresse, die du einträgst, bei jeder Änderung und alle 5 Minuten. Keine Teilnehmer, Orte, Notizen oder Kalendernamen. Was der Server damit macht, liegt bei dem, der ihn betreibt |
-| Widget „Tagesblatt“ (nur auf diesem Mac, ab 0.18.0) | **lesen**, nur wenn du das Widget auf den Schreibtisch legst | Termine und Aufgaben von heute im Widget zeigen, in Groß ab 0.22.0 dazu die nächsten drei offenen Aufgaben, egal an welchem Tag. Das Widget liest Kalender und Erinnerungen selbst, mit der Erlaubnis, die du Kalli gegeben hast, und darf nichts ändern, nicht ins Netz und keine Dateien lesen. Was es zeigt, zeichnet macOS auf dem Schreibtisch |
+| Widget „Tagesblatt“ (nur auf diesem Mac, ab 0.18.0) | **lesen**, nur wenn du das Widget auf den Schreibtisch legst | Termine und Aufgaben von heute im Widget zeigen, in Groß ab 0.22.0 dazu die nächsten drei offenen Aufgaben, egal an welchem Tag. Das Widget liest Kalender und Erinnerungen selbst, mit der Erlaubnis, die du Kalli gegeben hast, und darf nichts ändern und keine Dateien lesen; Termine und Aufgaben schickt es nirgends hin (Netz nutzt ab 0.24.0 nur das Wetter-Widget). Was es zeigt, zeichnet macOS auf dem Schreibtisch |
 | Apple Kalender steuern (ab 0.19.0) | **Ansicht wechseln**, nur beim Klick aufs Widget und mit deiner Erlaubnis „Kalli darf Kalender steuern“ | Kalender in der Tagesansicht von heute öffnen. Kalli liest dabei nichts aus Kalender und ändert keine Termine |
 | Widgets bedienen (ab 0.23.0, nur auf diesem Mac) | **ändern**, nur auf deinen Klick im Widget | Ein Knopf im Widget legt einen Befehl in einen Ordner, den nur Kalli und seine Widgets erreichen (App-Group). Kalli prüft ihn und führt ihn aus: Zeiterfassung starten, pausieren, stoppen; eine Erinnerung abhaken; das Fenster für eine neue Aufgabe öffnen; Kalender auf die Woche eines Termins stellen. Für das Zeiterfassungs-Widget legt Kalli dort Projektnamen, Startzeit und Tagessumme ab, keine Kommentare. Nichts davon verlässt den Mac |
+| Widget „Wetter“ (Netz, ab 0.24.0) | **abrufen**, nur wenn du das Wetter-Widget auf den Schreibtisch legst, etwa einmal pro Stunde | Wetter für den Ort zeigen, den du in der Widget-Einstellung eintippst. Open-Meteo (OpenMeteo GmbH, Schweiz, `geocoding-api.open-meteo.com`, `api.open-meteo.com`) bekommt per HTTPS den Ortsnamen, die Koordinaten der Ortsmitte (auf ~1 km gerundet) und deine IP-Adresse. Keine Kennung, keine Version, keine Termine. Kalli fragt nicht nach deinem Standort. Was Open-Meteo mit Abrufprotokollen tut, regelt Open-Meteos Datenschutzerklärung |
+| Widget „Uhr“ und „Systemwerte“ (nur auf diesem Mac, ab 0.24.0) | **lesen**, nur Zähler des Macs | Uhrzeit; Prozessorlast, Arbeitsspeicher, freien Speicherplatz und Netz-Durchsatz zeigen. Nichts davon wird gespeichert oder verschickt |
 | Mitteilungen (macOS) | **schreiben**, nur wenn du sie einschaltest | Hinweis vor einem Termin |
 | GitHub (Netz) | **abrufen**, nur für Updates | Nachsehen, ob eine neuere Fassung vorliegt |
 | Gnotchi, Termin (nur auf diesem Mac, ab 0.12.0) | **senden**, nur an ein echtes, signiertes Gnotchi, das Kalli vorher über eine geschützte lokale Verbindung geprüft hat | den nächsten Termin 15 Minuten vor Beginn in der Notch zeigen. Gesendet werden nur Titel (höchstens 200 Zeichen), Beginn und Kalenderfarbe des Termins, den die Menüleiste ohnehin zeigt. Gnotchi speichert ihn nicht. Andere Programme können die Verbindung nicht lesen |
@@ -88,7 +91,7 @@ selbst ruft sie nicht ab. Geöffnet werden nur `http`- und `https`-Adressen, den
 Einladungen können von Fremden stammen, und andere Adressarten könnten Programme
 starten. Der Knopf nennt immer die echte Zieladresse (z. B. „zoom.us“).
 
-### Der einzige Netzwerkzugriff: die Update-Prüfung
+### Netzwerkzugriff: die Update-Prüfung
 
 Kalli kann nachsehen, ob eine neuere Fassung vorliegt. Dazu ruft es zwei
 Adressen bei GitHub ab:

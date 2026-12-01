@@ -88,6 +88,9 @@ ansteht, bezahlt das mit Oberfläche.
 - **Widget „Zeiterfassung“** (ab 0.23.0) — Klein und Mittel: laufendes Projekt mit mitlaufender Zeit, Pause, Stopp,
   zuletzt genutzte Projekte zum Starten, Summe von heute. Bedienung über einen gemeinsamen Ordner mit Kalli, nicht
   über Links
+- **Widgets „Uhr“, „Wetter“, „Systemwerte“** (ab 0.24.0) — im Glas-Look der Punkti-Widgets: Uhr mit LED-Ziffern
+  und wandernder Sekunde; Wetter mit Temperatur, Wetterlage, Höchst-/Tiefstwert und fünf Tagen (Open-Meteo, Ort als
+  Text, kein Standortzugriff); Prozessor, Arbeitsspeicher, freier Speicherplatz und Netz-Durchsatz des Macs
 - **Aufgaben des Tages** (ab 0.15.0) — einmal täglich zur eingestellten Stunde ein kleines
   Glasfenster oben links (verschiebbar, Stelle bleibt gespeichert) mit den heute fälligen, offenen Erinnerungen, abhakbar. **„In 1 Std.
   wieder“** schlummert, „Schließen“ gilt für den Tag. Nimmt keinen Fokus, **ab Werk aus**
@@ -397,9 +400,11 @@ Rechtliches.
 werden gelesen, neue Termine nur über Gnotchis Schnelleingabe angelegt; bei Erinnerungen
 wird das Erledigt-Kennzeichen gesetzt und auf Wunsch eine neue Erinnerung angelegt. Gespeichert werden nur die eigenen Einstellungen.
 
-**Genau ein Netzwerkzugriff:** die Update-Prüfung bei GitHub — ab Werk **aus**,
+**Netzwerkzugriffe:** die Update-Prüfung bei GitHub — ab Werk **aus**,
 beim ersten Mal wird gefragt. GitHub sieht dabei IP-Adresse und installierte
-Version, nichts darüber hinaus.
+Version, nichts darüber hinaus. Dazu, nur wenn du es einrichtest: der Briefkasten
+fürs Schreibtischgerät (ab 0.17.0) und das Wetter-Widget (ab 0.24.0, Open-Meteo
+bekommt Ortsname, Ortskoordinaten und IP-Adresse).
 
 **Eine Ausnahme, benannt statt versteckt:** Sind Systemmitteilungen
 eingeschaltet (ab Werk **aus**), gibt Kalli Titel und Uhrzeit des Termins an
