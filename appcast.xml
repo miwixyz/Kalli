@@ -3,6 +3,17 @@
     <channel>
         <title>Kalli</title>
         <item>
+            <title>0.22.0</title>
+            <pubDate>Tue, 01 Dec 2026 08:45:29 +0100</pubDate>
+            <link>https://github.com/miwixyz/Kalli</link>
+            <sparkle:version>142</sparkle:version>
+            <sparkle:shortVersionString>0.22.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><p>Das große Tagesblatt-Widget zeigt die nächsten drei Aufgaben.</p><h3>Neu</h3><ul><li><b>Widget Tagesblatt, Groß:</b> Unter den Terminen stehen jetzt die nächsten drei offenen Aufgaben aus Erinnerungen, auch überfällige, kommende und solche ohne Datum. Rechts steht, wann sie fällig sind („ÜBERFÄLLIG“, Uhrzeit, „MORGEN“, Wochentag oder Datum). Die Terminzeilen zeigen dafür zwei Termine.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.22.0/Kalli-0.22.0.zip" length="4685878" type="application/octet-stream" sparkle:edSignature="P9kf1/M/+kIb4HkTMi/OjIB96Ups+jxRsKGsL5q1Mfn8E+jxySBH8ETf8iNeR+Hj204Nh5gr7m5PO+iMl0VcAA=="/>
+        </item>
+        <item>
             <title>0.21.2</title>
             <pubDate>Sat, 28 Nov 2026 13:31:40 +0100</pubDate>
             <link>https://github.com/miwixyz/Kalli</link>
@@ -23,17 +34,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><p>Zwei Fehler der Zeiterfassung aus 0.21.0.</p><h3>Behoben</h3><ul><li><b>Übersicht im Reiter „Zeit“ war leer:</b> Unter „Woche“ und „Monat“ stand nur die Summe, die Projekte und die einzelnen Timer mit Kommentar fehlten. Die Liste fiel auf Höhe 0 zusammen. Jetzt steht sie da, nach Projekt gruppiert, und ein Klick auf einen Timer öffnet ihn zum Ändern.</li><li><b>Projekt anklicken:</b> Ein Klick auf die Projektzeile startet und stoppt jetzt den Timer, nicht nur der Abspielknopf.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.21.1/Kalli-0.21.1.zip" length="4673936" type="application/octet-stream" sparkle:edSignature="i+fBB/2BMII2nen03Q8h3w8zLGHpeu7/I9BnYOITspUNkuTZ4d7uuNzhCEF13VYySHZKanKwtO22kjWROjN4DA=="/>
-        </item>
-        <item>
-            <title>0.21.0</title>
-            <pubDate>Sat, 28 Nov 2026 12:57:20 +0100</pubDate>
-            <link>https://github.com/miwixyz/Kalli</link>
-            <sparkle:version>136</sparkle:version>
-            <sparkle:shortVersionString>0.21.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><p>Zeiterfassung aus MacStd, damit eine App genügt.</p><h3>Neu</h3><ul><li><b>Reiter „Zeit“ im Popover</b> (neben „Kalender“): Projekte anlegen, umbenennen, löschen; Erfassung mit dem Abspielknopf starten und stoppen, Pause und Weiter; die laufende Zeit steht groß im Reiter.</li><li><b>Menüleiste:</b> Läuft eine Erfassung, zeigt das Kopf-Symbol ein Abspielzeichen statt der Tageszahl und die Netto-Laufzeit („1:05“) steht vorn; bei Pause zwei Striche, die Zeit steht still.</li><li><b>Kommentar zum Timer:</b> Während eine Erfassung läuft, steht ein Feld „Kommentar“ im Reiter; der Text wandert beim Stoppen in den Eintrag. Mehrere Timer im selben Projekt sind einfach mehrere Einträge, jeder mit eigenem Kommentar.</li><li><b>Übersicht Woche/Monat</b> nach Projekt gruppiert, darunter die einzelnen Timer mit Kommentar; ein Eintrag lässt sich nachträglich bearbeiten (Projekt, Von/Bis, Notiz, Pausen) oder löschen.</li><li><b>Export</b> des angezeigten Zeitraums als CSV (Semikolon, Excel-tauglich) oder Markdown.</li><li><b>Ton</b> beim Starten und Stoppen per Knopf (<code>zeit.caf</code>), ab Werk aus, Schalter im Reiter.</li><li>Dauern unter einer Minute stehen in Sekunden („20 s“) statt als „0:00“.</li><li>Eine laufende Erfassung steht sofort in der Datei und übersteht Absturz, Abmelden und Ausschalten. „Beenden“ von Kalli bucht sie bis jetzt als Eintrag.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.21.0/Kalli-0.21.0.zip" length="4671938" type="application/octet-stream" sparkle:edSignature="yIHAjDYolmRfPgHRSecP6Ocfv9W+XJFFJYOXjxe0vKIHV+9zsJRiWlJyzOXeYh5ems0HGvInaXoPjwwSape3BA=="/>
         </item>
     </channel>
 </rss>
