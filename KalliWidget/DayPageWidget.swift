@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -5,6 +6,7 @@ import WidgetKit
 struct KalliWidgets: WidgetBundle {
     var body: some Widget {
         DayPageWidget()
+        TimerWidget()
     }
 }
 
@@ -99,9 +101,15 @@ struct DayPageView: View {
             let more = list.count - visible.count
             VStack(spacing: gap) {
                 ForEach(Array(visible.enumerated()), id: \.offset) { index, item in
-                    PunktiDayRow(item: item, now: entry.date, color: color,
-                           extra: index == visible.count - 1 && more > 0 ? "+\(more)" : nil)
+                    let row = PunktiDayRow(item: item, now: entry.date, color: color,
+                                           extra: index == visible.count - 1 && more > 0 ? "+\(more)" : nil)
                         .frame(width: width, height: rowH)
+                    if item.isReminder {
+                        row
+                    } else {
+                        // Klick auf einen Termin: Woche mit dem Termin in Apple Kalender (K4).
+                        Button(intent: TerminZeigenIntent(termin: item.id)) { row }.buttonStyle(.plain)
+                    }
                 }
                 ForEach(0..<(count - visible.count), id: \.self) { _ in Color.clear.frame(height: rowH) }
             }
@@ -115,11 +123,25 @@ struct DayPageView: View {
         let lineH = height / 4
         let font = lineH * 0.5
         VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: "AUFGABEN")
-                .font(.system(size: lineH * 0.4, weight: .semibold, design: .monospaced))
-                .tracking(lineH * 0.04)
-                .foregroundStyle(color.opacity(0.7))
-                .frame(height: lineH, alignment: .bottomLeading)
+            HStack(alignment: .bottom) {
+                Text(verbatim: "AUFGABEN")
+                    .font(.system(size: lineH * 0.4, weight: .semibold, design: .monospaced))
+                    .tracking(lineH * 0.04)
+                    .foregroundStyle(color.opacity(0.7))
+                Spacer()
+                // Plus: Kalli öffnet seine Eingabezeile (Titel, Tag, Uhrzeit, Dringend). Text geht im Widget nicht.
+                Button(intent: AufgabeNeuIntent()) {
+                    Image(systemName: "plus")
+                        .font(.system(size: lineH * 0.5, weight: .bold))
+                        .foregroundStyle(color)
+                        .frame(width: lineH * 0.95, height: lineH * 0.95)
+                        .background(Circle().fill(color.opacity(0.14)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(verbatim: "Neue Aufgabe"))
+            }
+            .padding(.horizontal, lineH * 0.3)
+            .frame(width: width, height: lineH, alignment: .bottom)
             if entry.hasAccess, entry.tasks.isEmpty {
                 Text(verbatim: "KEINE OFFENEN AUFGABEN")
                     .font(.system(size: lineH * 0.38, weight: .medium, design: .monospaced))
@@ -129,9 +151,15 @@ struct DayPageView: View {
             ForEach(entry.tasks.prefix(3), id: \.id) { task in
                 let due = NextTasks.dueLabel(task, now: entry.date)
                 HStack(spacing: lineH * 0.3) {
-                    Image(systemName: "circle")
-                        .font(.system(size: font * 0.85, weight: .bold))
-                        .foregroundStyle(color.opacity(0.8))
+                    // Abhaken: Kalli hakt in Apple Erinnerungen ab und liest nach (K4).
+                    Button(intent: AufgabeErledigtIntent(aufgabe: task.id)) {
+                        Image(systemName: "circle")
+                            .font(.system(size: font * 0.85, weight: .bold))
+                            .foregroundStyle(color.opacity(0.8))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(Text(verbatim: "Abhaken"))
                     Text(verbatim: task.title.isEmpty ? "OHNE TITEL" : task.title)
                         .font(.system(size: font, weight: .medium, design: .rounded))
                         .foregroundStyle(color)

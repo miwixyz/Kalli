@@ -26,6 +26,8 @@ struct KalliApp: App {
     @State private var taskDigest: TaskDigest
     /// Nächster Termin für ein Schreibtischgerät über einen Briefkasten (0.17.0), ab Werk aus.
     @State private var kumikiTermin: KumikiTerminSender
+    /// Klicks aus den Widgets (K4): Timer, Aufgabe abhaken, neue Aufgabe, Termin zeigen.
+    @State private var widgetBefehle: WidgetBefehlsEmpfang
 
     init() {
         // Schrift der App-Familie (0.6.0) VOR dem ersten Zeichnen registrieren. Ohne
@@ -46,7 +48,8 @@ struct KalliApp: App {
         _zeit = State(initialValue: z)
         let l = MenuBarLabel(prefs: p, store: s, zeit: z)
         _label = State(initialValue: l)
-        z.onChange = { [l] in l.update() }
+        let befehle = Self.makeWidgetBefehle(zeit: z, store: s, label: l)
+        _widgetBefehle = State(initialValue: befehle)
         let o = OneThing(lookup: { [s] id in s.reminderLookup(id: id) })
         let service = OneThingService(oneThing: o)
         _oneThing = State(initialValue: o)
@@ -76,6 +79,7 @@ struct KalliApp: App {
         // „nächster Termin“ überschriebe die echte Anzeige –, kein Dienste-Menü, dafür der Befehlskanal.
         guard !Self.startedAsBildKopie(prefs: p, store: s, label: l) else { return }
         Task { @MainActor in events.start() }
+        Task { @MainActor in z.widgetStatusSchreiben(); befehle.start() }
         Task { @MainActor in pad.start() }
         Task { @MainActor in kumiki.start() }
         Task { @MainActor in
@@ -101,6 +105,16 @@ struct KalliApp: App {
             MainActor.assumeIsolated { z.prepareForQuit() }
         }
         return z
+    }
+
+    /// Widgets (K4): Zeit-Status bei jeder Änderung in die App-Group, Klicks aus den Widgets annehmen.
+    private static func makeWidgetBefehle(zeit z: ZeitErfassung, store s: CalendarStore,
+                                          label l: MenuBarLabel) -> WidgetBefehlsEmpfang {
+        z.onChange = { [l, z] in
+            l.update()
+            z.widgetStatusSchreiben()
+        }
+        return WidgetBefehlsEmpfang(zeit: z, store: s)
     }
 
     private static func startedAsBildKopie(prefs: Preferences, store: CalendarStore, label: MenuBarLabel) -> Bool {

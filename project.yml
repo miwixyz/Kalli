@@ -13,7 +13,7 @@ settings:
     ARCHS: arm64
     ONLY_ACTIVE_ARCH: YES
     SWIFT_STRICT_CONCURRENCY: complete
-    MARKETING_VERSION: "0.22.1"
+    MARKETING_VERSION: "0.23.0"
     CURRENT_PROJECT_VERSION: "6"
 
 # Genau EINE direkte Abhaengigkeit, null transitive.
@@ -79,6 +79,7 @@ targets:
       - path: Kalli/Core/DeskPad.swift
       - path: Kalli/Core/AgendaGroupKind.swift
       - path: Kalli/Core/NextTasks.swift
+      - path: Kalli/Core/WidgetKanal.swift
       - path: Kalli/UI/PunktiStyle.swift
       - path: Kalli/UI/PunktiDayParts.swift
     info:

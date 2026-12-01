@@ -18,7 +18,13 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ---
 
-## Neu in 0.22: Die nächsten Aufgaben im Widget
+## Neu in 0.23: Zeiterfassung als Widget, Tagesblatt zum Bedienen
+
+Kalli hat ein zweites Widget: die Zeiterfassung. Es zeigt das laufende Projekt, die Zeit läuft im Widget mit, und du pausierst oder stoppst direkt auf dem Schreibtisch. In der mittleren Größe startest du eins deiner drei zuletzt genutzten Projekte mit einem Klick und siehst, was heute zusammengekommen ist. Auch das Tagesblatt lässt sich jetzt bedienen: Aufgaben hakst du im Widget ab, mit dem Plus legst du eine neue an, und ein Klick auf einen Termin zeigt in Apple Kalender seine Woche mit dem Termin markiert. Die Knöpfe sprechen über einen gemeinsamen Ordner mit Kalli, den nur Kalli und seine Widgets erreichen, nicht über Links, die auch eine Webseite öffnen könnte.
+
+---
+
+## Seit 0.22: Die nächsten Aufgaben im Widget
 
 Das große Tagesblatt-Widget zeigt jetzt unter den Terminen die nächsten drei offenen Aufgaben aus deinen Erinnerungen. Dabei zählt nicht nur heute: Überfälliges steht oben, danach kommt, was als Nächstes fällig ist, und zuletzt Aufgaben ohne Datum. Rechts in jeder Zeile steht, wann die Aufgabe fällig ist. So siehst du auf dem Schreibtisch, was noch liegen geblieben ist, ohne Kalli zu öffnen.
 
@@ -38,7 +44,7 @@ Das Popover sieht neu aus. Hinter Monat und Tagesliste liegt jetzt ein ruhiger F
 
 ## Seit 0.19: Ein Klick aufs Widget öffnet den Kalender
 
-Klickst du auf das Tagesblatt-Widget, öffnet Kalli Apple Kalender in der Tagesansicht von heute. Beim ersten Klick fragt macOS, ob Kalli den Kalender steuern darf. Kalli liest oder ändert dabei nichts. Neu ist auch ein kurzer Ton zum Vollbild-Hinweis, ab Werk aus, und Kalli trägt jetzt das Symbol der App-Familie.
+Klickst du auf das Tagesblatt-Widget, öffnet Kalli Apple Kalender bei heute, seit 0.23 in der Wochenansicht. Beim ersten Klick fragt macOS, ob Kalli den Kalender steuern darf. Kalli liest oder ändert dabei nichts. Neu ist auch ein kurzer Ton zum Vollbild-Hinweis, ab Werk aus, und Kalli trägt jetzt das Symbol der App-Familie.
 
 ---
 

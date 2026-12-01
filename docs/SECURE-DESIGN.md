@@ -178,3 +178,44 @@ Kalli-Seite von Gnotchis G61 (`~/Coding/Gnotchi/docs/SECURE-DESIGN.md`, Spezifik
 - **Prüfung (27.11.):** `/code-audit` (Default) ohne Defekt, zwei ⚪ umgesetzt (Messpunkt entfernt, Hinweis auf die
   Automation-Erlaubnis in Hilfe und CHANGELOG). osv, Swift-Advisories, gitleaks sauber.
 
+
+### K4 – Widget-Bedienung: Befehle über die App-Group statt Links (neu, 2026-12-01, Entwurf vor dem Code)
+
+- **Anlass:** Michael 01.12.: Timer-Widget mit Start/Pause/Stopp für die Zeiterfassung, im Tagesblatt Aufgaben
+  abhaken, ein Plus für neue Aufgaben (Zeit, Wichtigkeit), Klick auf einen Termin zeigt die Woche mit dem Termin.
+- **Verworfen: Links `kalli://zeit/…`.** Ein `kalli:`-Link kann von jeder Webseite und App kommen, Kalli kann den
+  Absender nicht prüfen. Eine fremde Seite könnte Erfassungen starten/stoppen oder Aufgaben abhaken (Tampering an
+  Arbeitszeit- und Erinnerungsdaten). K3 bleibt unverändert bei genau `kalli://kalender-heute`.
+- **Gewählt: App Intents im Widget + Befehlsdatei in der App-Group `LTKJ6Z2VYB.com.kalli.app`.** Die Knöpfe laufen
+  als App Intent in der Widget-Erweiterung. Die schreibt einen Befehl als JSON in den Gruppen-Ordner und meldet ihn per
+  Darwin-Benachrichtigung (trägt keine Daten). Kalli liest, prüft und führt aus. In den Gruppen-Ordner schreiben nur
+  Programme mit Team-Signatur LTKJ6Z2VYB. Die Erweiterung behält: kein Netz, keine Dateien außerhalb der Gruppe, sie
+  selbst ändert weder Kalender noch Erinnerungen noch `zeit.json`.
+- **Eingabe-Schema (streng, unbekannte Felder → verwerfen):** `{v:1, id:UUID, erstellt:Date, aktion, ziel?:String}`;
+  `aktion` ∈ `zeitStart` (ziel = Projekt-UUID), `zeitPause`, `zeitWeiter`, `zeitStopp`, `aufgabeErledigt`
+  (ziel = Erinnerungs-Kennung), `aufgabeNeu` (ohne ziel, öffnet nur Kallis Eingabefenster), `terminZeigen`
+  (ziel = Termin-Kennung + Startzeit). Datei ≤ 4 KB, `ziel` ≤ 300 Zeichen ohne Steuerzeichen, `erstellt` höchstens
+  60 s alt und nicht in der Zukunft (+5 s), jede `id` nur einmal (Merkliste im Speicher). Projekt bzw. Erinnerung muss
+  existieren, sonst nichts tun. Danach wird die Datei gelöscht.
+- **Termin zeigen:** Skript bleibt fester Text; die Termin-Kennung geht nur als Argument an `show`, nie in den
+  Skripttext (kein Einbau von Fremdtext in AppleScript). Fehlt der Termin, Wochenansicht von heute.
+- **Neue Aufgabe:** Text ist im Widget nicht möglich (macOS). Das Plus öffnet ein Kalli-Fenster mit Titel, Zeit und
+  Wichtigkeit; angelegt wird wie bisher über `QuickReminder` (K2-Regeln: Titel 1–200 Zeichen, Nachlesen).
+- **Status für das Widget:** Kalli schreibt `zeit-status.json` in die Gruppe (laufendes Projekt mit Name und Farbe,
+  Start, Pausen, Tagessumme, letzte drei Projekte). Nur lokal, nur Team-Apps lesen. Kommentare stehen nicht drin.
+- **Bedrohungsmodell (STRIDE kurz):** Spoofing – Befehle nur aus der Gruppe (Team-Signatur); Darwin-Meldungen kann
+  jeder senden, sie lösen aber nur ein Lesen aus. Tampering – Schema, Existenzprüfung, Alter. Repudiation – Protokoll
+  je ausgeführtem Befehl mit Aktion (ohne Titel). Information Disclosure – Status nur Projektnamen/Zeiten, lokal.
+  DoS – Größenlimit, eine Datei je Befehl, alte Dateien werden verworfen. Elevation – keine; das Widget bekommt keine
+  Schreibrechte auf Kalender/Erinnerungen.
+- **Gemessen (01.12.):** Kalli (ohne Sandbox) und Widget (Sandbox) lesen und schreiben `~/Library/Group Containers/
+  LTKJ6Z2VYB.com.kalli.app`. Das Terminal (fremdes Programm) darf dort nicht schreiben („Operation not permitted“) –
+  das ist der Schutz. Prüfwerkzeug mit Team-Signatur: kaputtes JSON, zu alt (120 s), fremdes Feld, unbekanntes Projekt
+  → alle vier verworfen; `aufgabeNeu`, `terminZeigen` ausgeführt. Echte Klicks (Michael): Pause, Fortsetzen, Plus,
+  Abhaken kamen an. Grenzen für Tests: Widget-Klicks werden nur bei sichtbarem Schreibtisch ausgeführt („Tapped widget
+  was not flagged as visible“), und eine Testfassung unter `/tmp` kann macOS dafür nicht ansprechen (IntentsErrorDomain
+  2005) → Testfassung nach `~/Applications/Kalli Test.app`.
+- **Prüfung (01.12.):** `/code-audit` (Default): drei Funde behoben – `zeitStart` mit gelöschtem Projekt stoppte die
+  laufende Erfassung (jetzt Existenzprüfung vorher); Timer-Widget zeigte nach Mitternacht die Summe vom Vortag; Status
+  wurde bei jedem Tastendruck im Kommentar neu geschrieben und das Widget neu geladen (jetzt nur bei Änderung).
+  osv, Swift-Advisories, gitleaks sauber.

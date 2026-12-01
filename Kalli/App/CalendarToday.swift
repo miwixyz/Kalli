@@ -1,7 +1,7 @@
 import AppKit
 import OSLog
 
-/// Klick aufs Widget „Tagesblatt“ öffnet Apple Kalender am heutigen Tag (Michael 2026-11-27).
+/// Klick aufs Widget „Tagesblatt“ öffnet Apple Kalender in der Woche von heute (Michael 2026-11-27, Woche seit 2026-12-01).
 ///
 /// Kalli ist eine reine Menüleisten-App ohne Fenster: Ohne Klickziel machte der Widget-Klick
 /// Kalli nur aktiv, sichtbar passierte nichts. Das Widget trägt deshalb den festen Link
@@ -12,7 +12,7 @@ import OSLog
 /// - Angenommen wird nur genau dieser eine Link, ohne Pfad, Abfrage oder Anker. Alles andere
 ///   wird ignoriert und protokolliert.
 /// - Der Link trägt keine Daten; das Skript ist fester Text ohne Parameter, Ziel fest Apple Kalender.
-///   Schlimmstenfalls öffnet ein fremder Link also Kalender in der Tagesansicht von heute.
+///   Schlimmstenfalls öffnet ein fremder Link also Kalender in der Wochenansicht von heute.
 /// - Das Skript läuft nicht auf dem Hauptthread und hat 60 Sekunden Zeitlimit: Beim ersten Klick
 ///   fragt macOS „Kalli darf Kalender steuern?“, und das Skript wartet auf die Antwort. Mit 5 Sekunden
 ///   lief es während des Dialogs ab (gemessen 2026-11-27, Fehler -1712).
@@ -21,15 +21,15 @@ import OSLog
 nonisolated enum CalendarToday {
     static let url = URL(string: "kalli://kalender-heute")!
 
-    private static let log = Logger(subsystem: "com.kalli.app", category: "widget-klick")
-    private static let queue = DispatchQueue(label: "com.kalli.app.kalender-heute", qos: .userInitiated)
+    static let log = Logger(subsystem: "com.kalli.app", category: "widget-klick")
+    static let queue = DispatchQueue(label: "com.kalli.app.kalender-heute", qos: .userInitiated)
     private static let calendarBundleID = "com.apple.iCal"
 
     static let source = """
     with timeout of 60 seconds
         tell application "Calendar"
-            switch view to day view
             view calendar at (current date)
+            switch view to week view
         end tell
     end timeout
     """
@@ -76,7 +76,7 @@ nonisolated enum CalendarToday {
     /// stellte sich auf heute, blieb aber hinten). Kalli gibt den Vordergrund deshalb ausdrücklich an
     /// Kalender ab und öffnet ihn dann über das System.
     @MainActor
-    private static func bringToFront() {
+    static func bringToFront() {
         guard let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: calendarBundleID) else {
             log.error("Apple Kalender nicht gefunden")
             return

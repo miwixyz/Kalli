@@ -83,7 +83,11 @@ ansteht, bezahlt das mit Oberfläche.
 - **Tagesblatt als Widget** — Schreibtisch-Widget (Klein, Mittel, Groß) im Glas-Look der Punkti-Widgets:
   Tagesring mit LED-Tageszahl, anstehende Termine und Aufgaben von heute, in Groß mit Monat und den nächsten
   drei offenen Aufgaben aus Erinnerungen (ab 0.22.0, auch überfällige und kommende). Nur anzeigend,
-  liest lokal per EventKit; ein Klick öffnet Apple Kalender am heutigen Tag
+  liest lokal per EventKit; ab 0.23.0 in Groß Aufgaben abhaken und mit „+“ neu anlegen, Klick auf einen Termin
+  zeigt dessen Woche in Apple Kalender
+- **Widget „Zeiterfassung“** (ab 0.23.0) — Klein und Mittel: laufendes Projekt mit mitlaufender Zeit, Pause, Stopp,
+  zuletzt genutzte Projekte zum Starten, Summe von heute. Bedienung über einen gemeinsamen Ordner mit Kalli, nicht
+  über Links
 - **Aufgaben des Tages** (ab 0.15.0) — einmal täglich zur eingestellten Stunde ein kleines
   Glasfenster oben links (verschiebbar, Stelle bleibt gespeichert) mit den heute fälligen, offenen Erinnerungen, abhakbar. **„In 1 Std.
   wieder“** schlummert, „Schließen“ gilt für den Tag. Nimmt keinen Fokus, **ab Werk aus**

@@ -11,5 +11,10 @@
 	<true/>
 	<key>com.apple.security.personal-information.reminders</key>
 	<true/>
+	<!-- App-Group (K4, 2026-12-01): Befehle ans Kalli schreiben, Zeit-Status lesen. Nur Team LTKJ6Z2VYB. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>LTKJ6Z2VYB.com.kalli.app</string>
+	</array>
 </dict>
 </plist>

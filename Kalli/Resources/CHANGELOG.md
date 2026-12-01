@@ -2,6 +2,28 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.23.0] — 2026-12-01
+
+Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.
+
+### Neu
+
+- **Widget „Zeiterfassung“** (Klein und Mittel): Das laufende Projekt mit mitlaufender Zeit, dazu Pause bzw.
+  Fortsetzen und Stopp. Mittel zeigt die drei zuletzt genutzten Projekte zum Starten und die Summe von heute.
+- **Tagesblatt-Widget bedienen:** In Groß hakst du Aufgaben direkt im Widget ab, und das „+“ öffnet ein kleines
+  Fenster für eine neue Aufgabe mit Tag, Uhrzeit und „Dringend“ (Text eintippen geht in einem Widget nicht). Ein Klick
+  auf einen Termin zeigt in Apple Kalender die Woche des Termins und markiert ihn.
+
+### Geändert
+
+- Ein Klick auf das Tagesblatt-Widget öffnet Apple Kalender in der Woche statt am Tag.
+
+### Intern
+
+- Widget und Kalli teilen sich einen Ordner (App-Group). Knöpfe im Widget legen dort einen Befehl ab, Kalli prüft ihn
+  streng und führt ihn aus. Bewusst keine `kalli://`-Links dafür: Die könnte jede Webseite öffnen (K4 in
+  `docs/SECURE-DESIGN.md`).
+
 ## [0.22.1] — 2026-12-01
 
 Das Tagesblatt-Widget bleibt seltener ausgegraut hängen.

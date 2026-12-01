@@ -109,7 +109,7 @@ final class ZeitErfassung {
         sessionNote = session.note ?? ""
     }
 
-    private var current: ZeitLaufend? {
+    var current: ZeitLaufend? {
         guard let projectID = activeProjectID, let start = sessionStart else { return nil }
         return ZeitLaufend(projectID: projectID, start: start, pausesCompleted: sessionPauses, pauseStart: pauseStart,
                           note: sessionNote.isEmpty ? nil : sessionNote)

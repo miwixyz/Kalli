@@ -315,9 +315,13 @@ darunter die anstehenden Termine und Aufgaben von heute, in **Groß** dazu der M
 Hinzufügen: Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** →
 **Tagesblatt**, Größe Klein, Mittel oder Groß.
 
-- Das Widget zeigt nur an. Blättern und Abhaken gehen im Blatt auf dem Schreibtisch oder
-  im Popover.
-- Ein Klick aufs Widget öffnet Apple Kalender in der Tagesansicht von heute. Beim ersten
+- **Bedienen (ab 0.23):** In Groß hakst du Aufgaben mit dem Kreis ab, das „+“ öffnet ein kleines
+  Fenster für eine neue Aufgabe (Tag, Uhrzeit, Dringend). Ein Klick auf einen Termin zeigt in Apple
+  Kalender die Woche des Termins und markiert ihn. Wiederkehrende Aufgaben springen beim Abhaken
+  wie in Apple Erinnerungen auf den nächsten Termin. Kalli muss dafür laufen.
+- Klicks wirken nur, wenn die Widgets farbig sind. Liegen Fenster davor und die Widgets sind grau,
+  erst auf das Hintergrundbild klicken.
+- Ein Klick auf eine freie Stelle des Widgets öffnet Apple Kalender in der Woche von heute. Beim ersten
   Klick fragt macOS, ob Kalli Kalender steuern darf. Springt Kalender nicht auf heute:
   Systemeinstellungen → **Datenschutz & Sicherheit** → **Automation** → **Kalli** →
   **Kalender** einschalten.
@@ -514,3 +518,15 @@ beide sind ausgereifter und werden gepflegt.
 - **Ein Häkchen kommt nicht an** → Kalli meldet den Fehler unter der Liste.
   Bleibt er bestehen, fehlt vermutlich die Schreibberechtigung für Erinnerungen
   (Systemeinstellungen → Datenschutz & Sicherheit → Erinnerungen).
+
+## Widget „Zeiterfassung“ (ab 0.23)
+
+Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** → **Zeiterfassung**, Größe Klein oder Mittel.
+
+- Zeigt das laufende Projekt, die Zeit läuft im Widget mit. **Pause** hält sie an, **Play** setzt fort,
+  **Stopp** bucht den Eintrag, wie im Reiter „Zeit“.
+- **Mittel** zeigt die drei zuletzt genutzten Projekte. Ein Klick startet das Projekt; läuft schon ein
+  anderes, wird es vorher gebucht. Rechts unten steht, was heute zusammengekommen ist.
+- Projekte legst du im Popover im Reiter „Zeit“ an. Kommentare ebenfalls dort.
+- Kalli muss laufen; das Widget selbst schreibt nichts in deine Zeiten.
+
