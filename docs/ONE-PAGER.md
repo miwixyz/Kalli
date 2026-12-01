@@ -20,7 +20,7 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ## Neu in 0.23: Zeiterfassung als Widget, Tagesblatt zum Bedienen
 
-Kalli hat ein zweites Widget: die Zeiterfassung. Es zeigt das laufende Projekt, die Zeit läuft im Widget mit, und du pausierst oder stoppst direkt auf dem Schreibtisch. In der mittleren Größe startest du eins deiner drei zuletzt genutzten Projekte mit einem Klick und siehst, was heute zusammengekommen ist. Auch das Tagesblatt lässt sich jetzt bedienen: Aufgaben hakst du im Widget ab, mit dem Plus legst du eine neue an, und ein Klick auf einen Termin zeigt in Apple Kalender seine Woche mit dem Termin markiert. Die Knöpfe sprechen über einen gemeinsamen Ordner mit Kalli, den nur Kalli und seine Widgets erreichen, nicht über Links, die auch eine Webseite öffnen könnte.
+Kalli hat ein zweites Widget: die Zeiterfassung. Es zeigt das laufende Projekt, die Zeit läuft im Widget mit, und du pausierst oder stoppst direkt auf dem Schreibtisch. In der mittleren Größe startest du eins deiner drei zuletzt genutzten Projekte mit einem Klick und siehst, was heute zusammengekommen ist. Auch das Tagesblatt lässt sich jetzt bedienen: Aufgaben hakst du im Widget ab, mit dem Plus legst du eine neue an, und ein Klick auf einen Termin zeigt in Apple Kalender seine Woche. Die Knöpfe sprechen über einen gemeinsamen Ordner mit Kalli, den nur Kalli und seine Widgets erreichen, nicht über Links, die auch eine Webseite öffnen könnte.
 
 ---
 

@@ -12,7 +12,7 @@ Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.
   Fortsetzen und Stopp. Mittel zeigt die drei zuletzt genutzten Projekte zum Starten und die Summe von heute.
 - **Tagesblatt-Widget bedienen:** In Groß hakst du Aufgaben direkt im Widget ab, und das „+“ öffnet ein kleines
   Fenster für eine neue Aufgabe mit Tag, Uhrzeit und „Dringend“ (Text eintippen geht in einem Widget nicht). Ein Klick
-  auf einen Termin zeigt in Apple Kalender die Woche des Termins und markiert ihn.
+  auf einen Termin zeigt in Apple Kalender die Woche des Termins.
 
 ### Geändert
 

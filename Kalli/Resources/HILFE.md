@@ -317,7 +317,7 @@ Hinzufügen: Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **K
 
 - **Bedienen (ab 0.23):** In Groß hakst du Aufgaben mit dem Kreis ab, das „+“ öffnet ein kleines
   Fenster für eine neue Aufgabe (Tag, Uhrzeit, Dringend). Ein Klick auf einen Termin zeigt in Apple
-  Kalender die Woche des Termins und markiert ihn. Wiederkehrende Aufgaben springen beim Abhaken
+  Kalender die Woche des Termins. Wiederkehrende Aufgaben springen beim Abhaken
   wie in Apple Erinnerungen auf den nächsten Termin. Kalli muss dafür laufen.
 - Klicks wirken nur, wenn die Widgets farbig sind. Liegen Fenster davor und die Widgets sind grau,
   erst auf das Hintergrundbild klicken.

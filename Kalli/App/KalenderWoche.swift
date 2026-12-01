@@ -40,12 +40,31 @@ enum KalenderWoche {
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: tag)
         let markieren = (event?.hasRecurrenceRules == false) ? (event?.calendarItemExternalIdentifier ?? "") : ""
         let kalender = event?.calendar?.title ?? ""
+        // Messpunkt: warum nicht markiert (Termin nicht gefunden oder wiederkehrend)? Ohne Titel.
+        CalendarToday.log.notice("Widget-Termin: gefunden \(event != nil, privacy: .public), wiederkehrend \(event?.hasRecurrenceRules ?? false, privacy: .public), Kennung-Teile \(teile.count, privacy: .public)")
         let args = [parts.year ?? 2026, parts.month ?? 1, parts.day ?? 1]
+        // Wiederkehrende Termine: `show` per Skript spränge zum ersten Vorkommen. Kalenders eigener Link öffnet genau
+        // dieses Vorkommen. Gebaut nur aus EventKit-Werten, nie aus dem Widget-Text.
+        let vorkommen = (event?.hasRecurrenceRules == true) ? event.flatMap { vorkommenLink($0, start: tag) } : nil
         CalendarToday.queue.async {
             let ok = ausfuehren(args: args, kalender: kalender, kennung: markieren)
-            CalendarToday.log.notice("Widget-Termin: Woche gezeigt \(ok, privacy: .public), markiert \(!markieren.isEmpty, privacy: .public)")
-            DispatchQueue.main.async { CalendarToday.bringToFront() }
+            CalendarToday.log.notice("Widget-Termin: Woche gezeigt \(ok, privacy: .public), markiert \(!markieren.isEmpty, privacy: .public), Vorkommen-Link \(vorkommen != nil, privacy: .public)")
+            DispatchQueue.main.async {
+                if let vorkommen { NSWorkspace.shared.open(vorkommen) }
+                CalendarToday.bringToFront()
+            }
         }
+    }
+
+    /// `ical://ekevent/<Start UTC>/<Kennung>?method=show&options=more` – Apples Link auf ein einzelnes Vorkommen.
+    static func vorkommenLink(_ event: EKEvent, start: Date) -> URL? {
+        guard let id = event.eventIdentifier,
+              let kennung = id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/?#"))) else { return nil }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyyMMdd'T'HHmmss'Z'"
+        return URL(string: "ical://ekevent/\(f.string(from: start))/\(kennung)?method=show&options=more")
     }
 
     private static func ausfuehren(args: [Int], kalender: String, kennung: String) -> Bool {

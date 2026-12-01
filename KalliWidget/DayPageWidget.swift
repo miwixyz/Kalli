@@ -108,7 +108,10 @@ struct DayPageView: View {
                         row
                     } else {
                         // Klick auf einen Termin: Woche mit dem Termin in Apple Kalender (K4).
-                        Button(intent: TerminZeigenIntent(termin: item.id)) { row }.buttonStyle(.plain)
+                        // Ausdrückliche Klickfläche: Die Zeile zeichnet mit GeometryReader, ohne `contentShape` fiel der
+                        // Klick durch auf den Widget-Hintergrund (gemessen 01.12.: „Kalender auf heute“ statt Termin).
+                        Button(intent: TerminZeigenIntent(termin: item.id)) { row.contentShape(Rectangle()) }
+                            .buttonStyle(.plain)
                     }
                 }
                 ForEach(0..<(count - visible.count), id: \.self) { _ in Color.clear.frame(height: rowH) }
