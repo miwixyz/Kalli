@@ -140,14 +140,14 @@ struct PunktiDayRow: View {
                 .foregroundStyle(color.opacity(0.8))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+                // Widget (Michael 01.12.: „größer, lieber abschneiden“): eine Zeile, groß, langer Titel endet mit „…“.
                 Text(verbatim: item.title.isEmpty ? "OHNE TITEL" : item.title)
-                    .font(.system(size: u * (fixed ? 0.28 : 0.24), weight: .medium, design: .rounded))
+                    .font(.system(size: u * (fixed ? 0.28 : 0.33), weight: .medium, design: .rounded))
                     .foregroundStyle(color)
                     .strikethrough(item.isCompleted, color: color.opacity(0.6))
-                    .lineLimit(2)
+                    .lineLimit(fixed ? 2 : 1)
                     .truncationMode(.tail)
-                    .minimumScaleFactor(fixed ? 1 : 0.8)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .fixedSize(horizontal: false, vertical: fixed)
             }
             .padding(.vertical, fixed ? u * 0.14 : 0)
             Spacer(minLength: 0)

@@ -23,7 +23,9 @@ Drei neue Widgets im Glas-Look: Uhr, Wetter und Systemwerte.
 
 ### Geändert
 
-- **Großes Tagesblatt-Widget zeigt drei Termine** statt zwei; die Aufgaben darunter bleiben. Temperatur und Lüfter gibt macOS einem Widget nicht.
+- **Großes Tagesblatt-Widget zeigt drei Termine** statt zwei; die Aufgaben darunter bleiben.
+- **Termintitel im Tagesblatt-Widget größer**, in einer Zeile; ein langer Titel endet mit „…“ statt umzubrechen
+  und kleiner zu werden. Temperatur und Lüfter gibt macOS einem Widget nicht.
 
 ### Datenschutz
 
