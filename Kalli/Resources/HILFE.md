@@ -330,7 +330,10 @@ Hinzufügen: Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **K
 - Es liest Kalender und Erinnerungen selbst, mit der Erlaubnis, die du Kalli gegeben hast.
   Fehlt sie, steht dort „Kalender-Zugriff in Kalli erlauben“.
 - Es aktualisiert sich alle paar Minuten, um Mitternacht und sobald Kalli eine Änderung im
-  Kalender bemerkt, und beim Start von Kalli.
+  Kalender bemerkt, beim Start von Kalli und nach dem Aufwachen.
+- **Widget grau mit Platzhaltern:** Das zeichnet macOS, solange es kein fertiges Bild hat. Kalli
+  lässt das Widget nach Start und Aufwachen deshalb nach 30 Sekunden noch einmal zeichnen. Bleibt
+  es trotzdem grau, Kalli beenden und neu öffnen.
 - **Ebene:** über den Symbolen des Schreibtischs, hinter jedem App-Fenster. Zum Ansehen den
   Schreibtisch freilegen (Klick aufs Hintergrundbild, wenn macOS das erlaubt).
 - **Größe:** folgt der Textgröße unter Einstellungen → Darstellung.

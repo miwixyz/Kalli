@@ -83,7 +83,7 @@ final class CalendarStore {
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor [weak self] in await self?.reload() }
+            Task { @MainActor [weak self] in await self?.reload(); WidgetRefresh.reloadAfterSettling() }
         }
         dayObserver = NotificationCenter.default.addObserver(
             forName: .NSCalendarDayChanged, object: nil, queue: .main

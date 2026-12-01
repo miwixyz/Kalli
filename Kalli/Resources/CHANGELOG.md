@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.22.1] — 2026-12-01
+
+Das Tagesblatt-Widget bleibt seltener ausgegraut hängen.
+
+### Behoben
+
+- **Widget zeigte ausgegraute Platzhalter:** Nach einem Update, einem Neustart oder dem Aufwachen
+  blieb das Tagesblatt-Widget manchmal bis zu einer Stunde grau, obwohl die Termine schon gelesen
+  waren. Kalli lässt das Widget jetzt 30 Sekunden nach dem Start und nach dem Aufwachen ein zweites
+  Mal zeichnen. Hängt es trotzdem einmal, hilft es, Kalli zu beenden und neu zu öffnen.
+
+### Intern
+
+- `WidgetRefresh`: zweites Neuladen mit Abstand. Messung und Ursache im Kommentar.
+
 ## [0.22.0] — 2026-12-01
 
 Das große Tagesblatt-Widget zeigt die nächsten drei Aufgaben.
