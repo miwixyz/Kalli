@@ -3,6 +3,17 @@
     <channel>
         <title>Kalli</title>
         <item>
+            <title>0.23.0</title>
+            <pubDate>Tue, 01 Dec 2026 11:55:16 +0100</pubDate>
+            <link>https://github.com/miwixyz/Kalli</link>
+            <sparkle:version>148</sparkle:version>
+            <sparkle:shortVersionString>0.23.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><p>Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.</p><h3>Neu</h3><ul><li><b>Widget „Zeiterfassung“</b> (Klein und Mittel): Das laufende Projekt mit mitlaufender Zeit, dazu Pause bzw. Fortsetzen und Stopp. Mittel zeigt die drei zuletzt genutzten Projekte zum Starten und die Summe von heute.</li><li><b>Tagesblatt-Widget bedienen:</b> In Groß hakst du Aufgaben direkt im Widget ab, und das „+“ öffnet ein kleines Fenster für eine neue Aufgabe mit Tag, Uhrzeit und „Dringend“ (Text eintippen geht in einem Widget nicht). Ein Klick auf einen Termin zeigt in Apple Kalender die Woche des Termins.</li></ul><h3>Geändert</h3><ul><li>Ein Klick auf das Tagesblatt-Widget öffnet Apple Kalender in der Woche statt am Tag.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.23.0/Kalli-0.23.0.zip" length="4782030" type="application/octet-stream" sparkle:edSignature="xSlkv488VTx5UWncJTOUWbKpLmCeSvrQV51TQeEL34/tj3zgf1eODQCVgD2QLj+e2NWUFvmZj1HzYWgUj6FQDA=="/>
+        </item>
+        <item>
             <title>0.22.1</title>
             <pubDate>Tue, 01 Dec 2026 09:42:35 +0100</pubDate>
             <link>https://github.com/miwixyz/Kalli</link>
@@ -23,17 +34,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><p>Das große Tagesblatt-Widget zeigt die nächsten drei Aufgaben.</p><h3>Neu</h3><ul><li><b>Widget Tagesblatt, Groß:</b> Unter den Terminen stehen jetzt die nächsten drei offenen Aufgaben aus Erinnerungen, auch überfällige, kommende und solche ohne Datum. Rechts steht, wann sie fällig sind („ÜBERFÄLLIG“, Uhrzeit, „MORGEN“, Wochentag oder Datum). Die Terminzeilen zeigen dafür zwei Termine.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.22.0/Kalli-0.22.0.zip" length="4685878" type="application/octet-stream" sparkle:edSignature="P9kf1/M/+kIb4HkTMi/OjIB96Ups+jxRsKGsL5q1Mfn8E+jxySBH8ETf8iNeR+Hj204Nh5gr7m5PO+iMl0VcAA=="/>
-        </item>
-        <item>
-            <title>0.21.2</title>
-            <pubDate>Sat, 28 Nov 2026 13:31:40 +0100</pubDate>
-            <link>https://github.com/miwixyz/Kalli</link>
-            <sparkle:version>140</sparkle:version>
-            <sparkle:shortVersionString>0.21.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><p>Neues Menüleistensymbol.</p><h3>Geändert</h3><ul><li><b>Menüleiste:</b> Kallis Symbol ist jetzt ein Kalenderblatt mit zwei Ringen, die Tageszahl steht im Blatt. Bisher hatte Kalli dieselbe Kopfform mit Ohren wie die anderen Apps der Familie, nebeneinander waren sie kaum zu unterscheiden. Läuft eine Zeiterfassung, steht im Blatt das Abspielzeichen, bei Pause zwei Striche.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.21.2/Kalli-0.21.2.zip" length="4673850" type="application/octet-stream" sparkle:edSignature="7CWRQQ6jXT61Sn3PMUBnZVIiSMA+b/Bh4qZscSzImNeF69zzUQyWdhgWoBbRV90nDI3Dc8niG9M0ZvFSl7OODQ=="/>
         </item>
     </channel>
 </rss>
