@@ -81,7 +81,8 @@ ansteht, bezahlt das mit Oberfläche.
   Terminen und Aufgaben des Tages, verschiebbar, Aufgaben abhakbar. **Ab Werk aus**, liest
   dieselben Quellen wie das Popover. Passt sich an kleine Bildschirme an.
 - **Tagesblatt als Widget** — Schreibtisch-Widget (Klein, Mittel, Groß) im Glas-Look der Punkti-Widgets:
-  Tagesring mit LED-Tageszahl, anstehende Termine und Aufgaben von heute, in Groß mit Monat. Nur anzeigend,
+  Tagesring mit LED-Tageszahl, anstehende Termine und Aufgaben von heute, in Groß mit Monat und den nächsten
+  drei offenen Aufgaben aus Erinnerungen (ab 0.22.0, auch überfällige und kommende). Nur anzeigend,
   liest lokal per EventKit; ein Klick öffnet Apple Kalender am heutigen Tag
 - **Aufgaben des Tages** (ab 0.15.0) — einmal täglich zur eingestellten Stunde ein kleines
   Glasfenster oben links (verschiebbar, Stelle bleibt gespeichert) mit den heute fälligen, offenen Erinnerungen, abhakbar. **„In 1 Std.

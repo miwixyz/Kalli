@@ -10,6 +10,8 @@ struct DayPageEntry: TimelineEntry {
     let items: [AgendaItem]
     /// `false`, wenn Kalli (noch) keinen Kalenderzugriff hat — das Widget sagt es dann.
     let hasAccess: Bool
+    /// Die nächsten offenen Erinnerungen, unabhängig vom Tag (Groß zeigt drei, siehe `NextTasks`).
+    var tasks: [AgendaItem] = []
 
     static func sample(_ date: Date) -> DayPageEntry {
         let start = Calendar.current.startOfDay(for: date)
@@ -22,7 +24,11 @@ struct DayPageEntry: TimelineEntry {
             item("a", "Team-Runde", 9),
             item("b", "Mittagessen", 12.5),
             item("c", "Unterlagen schicken", 15, .reminder(completed: false)),
-        ], hasAccess: true)
+        ], hasAccess: true, tasks: [
+            item("c", "Unterlagen schicken", 15, .reminder(completed: false)),
+            item("d", "Geschenk besorgen", 34, .reminder(completed: false)),
+            item("e", "Steuer vorbereiten", 80, .reminder(completed: false)),
+        ])
     }
 }
 
@@ -49,7 +55,8 @@ struct DayPageProvider: TimelineProvider {
             // „IN 20 MIN“ stimmen; danach (spätestens um Mitternacht) neu lesen.
             let horizon = min(midnight, now.addingTimeInterval(3600))
             let entries = stride(from: 0.0, to: horizon.timeIntervalSince(now), by: 300).map {
-                DayPageEntry(date: now.addingTimeInterval($0), items: loaded.items, hasAccess: loaded.hasAccess)
+                DayPageEntry(date: now.addingTimeInterval($0), items: loaded.items, hasAccess: loaded.hasAccess,
+                             tasks: loaded.tasks)
             }
             completion(Timeline(entries: entries.isEmpty ? [loaded] : entries, policy: .after(horizon)))
         }
@@ -75,11 +82,16 @@ struct DayPageProvider: TimelineProvider {
                 .filter { $0.status != .canceled && !isDeclined($0) }
                 .map(mapEvent)
         }
+        var tasks: [AgendaItem] = []
         if reminders {
-            items += await openReminders(in: store, dueBefore: end, dayStart: start)
+            // Einmal alle offenen lesen: die von heute für die Tageszeilen, die nächsten drei
+            // (auch Überfälliges, Kommendes, ohne Datum) für den Aufgaben-Block.
+            let open = await openReminders(in: store, from: nil, to: nil)
+            items += open.filter { $0.start.map { $0 >= start && $0 < end } ?? false }
+            tasks = NextTasks.pick(open, limit: 3)
         }
         items.sort { ($0.start ?? .distantPast) < ($1.start ?? .distantPast) }
-        return DayPageEntry(date: now, items: items, hasAccess: events || reminders)
+        return DayPageEntry(date: now, items: items, hasAccess: events || reminders, tasks: tasks)
     }
 
     private static func isDeclined(_ event: EKEvent) -> Bool {
@@ -99,10 +111,11 @@ struct DayPageProvider: TimelineProvider {
                    hasAlarms: false)
     }
 
-    /// Offene Erinnerungen, die heute fällig sind. Überfällige vom Vortag zeigt das Tagesblatt in
-    /// Kalli auch nicht; das Widget hält es gleich.
-    private static func openReminders(in store: EKEventStore, dueBefore end: Date, dayStart: Date) async -> [AgendaItem] {
-        let predicate = store.predicateForIncompleteReminders(withDueDateStarting: dayStart, ending: end, calendars: nil)
+    /// Offene Erinnerungen im Zeitraum, `nil`/`nil` = alle offenen (auch ohne Datum). In den
+    /// Tageszeilen stehen nur die heute fälligen; Überfällige vom Vortag zeigt das Tagesblatt in
+    /// Kalli auch nicht. Die nächsten Aufgaben (Groß) nehmen sie dagegen mit.
+    private static func openReminders(in store: EKEventStore, from: Date?, to: Date?) async -> [AgendaItem] {
+        let predicate = store.predicateForIncompleteReminders(withDueDateStarting: from, ending: to, calendars: nil)
         let found: [(String, String, Date?, Bool, RGBA, String)] = await withCheckedContinuation { continuation in
             store.fetchReminders(matching: predicate) { reminders in
                 let rows = (reminders ?? []).map { reminder in

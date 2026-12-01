@@ -18,7 +18,13 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ---
 
-## Neu in 0.21: Arbeitszeiten erfassen, direkt in der Menüleiste
+## Neu in 0.22: Die nächsten Aufgaben im Widget
+
+Das große Tagesblatt-Widget zeigt jetzt unter den Terminen die nächsten drei offenen Aufgaben aus deinen Erinnerungen. Dabei zählt nicht nur heute: Überfälliges steht oben, danach kommt, was als Nächstes fällig ist, und zuletzt Aufgaben ohne Datum. Rechts in jeder Zeile steht, wann die Aufgabe fällig ist. So siehst du auf dem Schreibtisch, was noch liegen geblieben ist, ohne Kalli zu öffnen.
+
+---
+
+## Seit 0.21: Arbeitszeiten erfassen, direkt in der Menüleiste
 
 Kalli kann jetzt Arbeitszeiten erfassen. Im Popover gibt es oben einen zweiten Reiter „Zeit“: Projekt anlegen, Abspielknopf drücken, fertig. Du kannst pausieren, beim laufenden Timer einen Kommentar notieren und später jeden Eintrag ändern. Die Übersicht zeigt Woche oder Monat nach Projekt, exportiert wird als CSV oder Markdown. Solange ein Timer läuft, steht seine Zeit in der Menüleiste und das Symbol zeigt ein Abspielzeichen. Alles bleibt als Datei auf deinem Mac.
 

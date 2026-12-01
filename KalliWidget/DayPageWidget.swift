@@ -45,15 +45,19 @@ struct DayPageView: View {
                         .padding(.trailing, pad)
                 }
             default:
-                VStack(spacing: pad * 0.6) {
+                // Groß (Michael 2026-12-01): zwei Terminzeilen, darunter die nächsten drei Aufgaben
+                // aus Erinnerungen — auch überfällige, kommende und solche ohne Datum.
+                let gap = pad * 0.5, top = h * 0.32, rowsH = h * 0.22
+                VStack(spacing: gap) {
                     HStack(spacing: pad) {
                         PunktiDayDisc(date: entry.date, footer: footer, color: color)
-                            .frame(width: h * 0.46, height: h * 0.46)
+                            .frame(width: top, height: top)
                         PunktiMonthGrid(date: entry.date, color: color)
                             .frame(maxWidth: .infinity)
-                            .frame(height: h * 0.40)
+                            .frame(height: top * 0.92)
                     }
-                    rows(count: 3, width: w - 2 * pad, height: h * 0.54 - 2 * pad)
+                    rows(count: 2, width: w - 2 * pad, height: rowsH, items: shownEvents)
+                    taskList(width: w - 2 * pad, height: h - 2 * pad - top - rowsH - 2 * gap)
                 }
                 .padding(pad)
                 .frame(width: w, height: h, alignment: .top)
@@ -78,17 +82,21 @@ struct DayPageView: View {
         return timed + open.filter(\.isReminder) + open.filter { $0.isAllDay && !$0.isReminder }
     }
 
+    /// Groß: Aufgaben stehen im eigenen Block, die Zeilen zeigen nur Termine (sonst doppelt).
+    private var shownEvents: [AgendaItem] { shown.filter { !$0.isReminder } }
+
     @ViewBuilder
-    private func rows(count: Int, width: CGFloat, height: CGFloat) -> some View {
+    private func rows(count: Int, width: CGFloat, height: CGFloat, items: [AgendaItem]? = nil) -> some View {
+        let list = items ?? shown
         let gap = height * 0.05
         let rowH = (height - gap * CGFloat(count - 1)) / CGFloat(count)
         if !entry.hasAccess {
             message(["KALENDER-ZUGRIFF", "IN KALLI ERLAUBEN"], rowH)
-        } else if shown.isEmpty {
+        } else if list.isEmpty {
             message(["HEUTE NICHTS", "MEHR GEPLANT"], rowH)
         } else {
-            let visible = Array(shown.prefix(count))
-            let more = shown.count - visible.count
+            let visible = Array(list.prefix(count))
+            let more = list.count - visible.count
             VStack(spacing: gap) {
                 ForEach(Array(visible.enumerated()), id: \.offset) { index, item in
                     PunktiDayRow(item: item, now: entry.date, color: color,
@@ -98,6 +106,49 @@ struct DayPageView: View {
                 ForEach(0..<(count - visible.count), id: \.self) { _ in Color.clear.frame(height: rowH) }
             }
         }
+    }
+
+    /// Die nächsten drei offenen Aufgaben: Kopfzeile „AUFGABEN“, dann je Zeile Kreis, Titel und
+    /// rechts die Fälligkeit (`NextTasks.dueLabel`). Überfälliges hebt sich durch volle Deckkraft ab.
+    @ViewBuilder
+    private func taskList(width: CGFloat, height: CGFloat) -> some View {
+        let lineH = height / 4
+        let font = lineH * 0.5
+        VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: "AUFGABEN")
+                .font(.system(size: lineH * 0.4, weight: .semibold, design: .monospaced))
+                .tracking(lineH * 0.04)
+                .foregroundStyle(color.opacity(0.7))
+                .frame(height: lineH, alignment: .bottomLeading)
+            if entry.hasAccess, entry.tasks.isEmpty {
+                Text(verbatim: "KEINE OFFENEN AUFGABEN")
+                    .font(.system(size: lineH * 0.38, weight: .medium, design: .monospaced))
+                    .foregroundStyle(color.opacity(0.6))
+                    .frame(height: lineH)
+            }
+            ForEach(entry.tasks.prefix(3), id: \.id) { task in
+                let due = NextTasks.dueLabel(task, now: entry.date)
+                HStack(spacing: lineH * 0.3) {
+                    Image(systemName: "circle")
+                        .font(.system(size: font * 0.85, weight: .bold))
+                        .foregroundStyle(color.opacity(0.8))
+                    Text(verbatim: task.title.isEmpty ? "OHNE TITEL" : task.title)
+                        .font(.system(size: font, weight: .medium, design: .rounded))
+                        .foregroundStyle(color)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                    Spacer(minLength: lineH * 0.2)
+                    Text(verbatim: due)
+                        .font(.system(size: font * 0.72, weight: .semibold, design: .monospaced))
+                        .foregroundStyle(color.opacity(due == "ÜBERFÄLLIG" ? 1 : 0.7))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+                .padding(.horizontal, lineH * 0.3)
+                .frame(width: width, height: lineH)
+            }
+        }
+        .frame(width: width, height: height, alignment: .top)
     }
 
     private func message(_ lines: [String], _ rowH: CGFloat) -> some View {

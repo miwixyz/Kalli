@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.22.0] — 2026-12-01
+
+Das große Tagesblatt-Widget zeigt die nächsten drei Aufgaben.
+
+### Neu
+
+- **Widget Tagesblatt, Groß:** Unter den Terminen stehen jetzt die nächsten drei offenen Aufgaben aus
+  Erinnerungen, auch überfällige, kommende und solche ohne Datum. Rechts steht, wann sie fällig sind
+  („ÜBERFÄLLIG“, Uhrzeit, „MORGEN“, Wochentag oder Datum). Die Terminzeilen zeigen dafür zwei Termine.
+
+### Intern
+
+- `NextTasks` (rein, mit Tests) wählt die Aufgaben und beschriftet die Fälligkeit.
+
 ## [0.21.2] — 2026-11-28
 
 Neues Menüleistensymbol.

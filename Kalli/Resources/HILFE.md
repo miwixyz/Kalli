@@ -323,6 +323,10 @@ Hinzufügen: Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **K
   **Kalender** einschalten.
 - Vorbei ist vorbei: Termine, die schon zu Ende sind, und erledigte Aufgaben fehlen im
   Widget. Passt nicht alles hinein, steht in der letzten Zeile „+2“ usw.
+- **Groß** zeigt zwei Termine und darunter **Aufgaben**: die nächsten drei offenen
+  Erinnerungen, egal an welchem Tag. Zuerst kommen überfällige, dann die nach Fälligkeit, zuletzt
+  solche ohne Datum. Rechts steht, wann sie fällig sind: „Überfällig“, die Uhrzeit (heute),
+  „Morgen“, der Wochentag oder das Datum.
 - Es liest Kalender und Erinnerungen selbst, mit der Erlaubnis, die du Kalli gegeben hast.
   Fehlt sie, steht dort „Kalender-Zugriff in Kalli erlauben“.
 - Es aktualisiert sich alle paar Minuten, um Mitternacht und sobald Kalli eine Änderung im
