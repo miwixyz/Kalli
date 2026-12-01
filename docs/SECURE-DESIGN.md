@@ -247,8 +247,10 @@ Kalli-Seite von Gnotchis G61 (`~/Coding/Gnotchi/docs/SECURE-DESIGN.md`, Spezifik
   nur `User-Agent: Kalli`, `Accept-Language: de`, `Accept`, `Accept-Encoding` – keine Programm- oder macOS-Version.
   Widget auf dem Schreibtisch zeigt echte Daten (München, nach Umstellen Gilching). `nettop`: Erweiterung empfing
   11,5 KB, sendete 5,3 KB (zwei Abrufe). Widget-Katalog nutzt Beispieldaten (kein Abruf beim Durchblättern).
-  **Noch offen:** Ziel-Hosts am Paketmitschnitt (`sudo tcpdump -k`, braucht Michaels Passwort); `lsof`/`nettop`
-  ohne Administratorrechte erfassen die Verbindungen unter einer Sekunde nicht mit Gegenstelle.
+  **Paketmitschnitt (13:16–13:17, `sudo tcpdump -i pktap,all -k NP`, alle TCP-Verbindungsaufbauten mit Prozess):**
+  nach Umstellen des Orts genau eine Verbindung von `KalliWidget`, zu `157.90.83.168:443` = `api.open-meteo.com`
+  (Ortssuche entfiel, Ort war gemerkt; `geocoding-api.open-meteo.com` = `202.61.206.6`). Keine weiteren Ziele.
+  `lsof`/`nettop` ohne Administratorrechte erfassen Verbindungen unter einer Sekunde nicht mit Gegenstelle.
 - **Prüfung (01.12.):** `/code-audit` (Default): drei Funde behoben – alter Wetterstand ohne Netz unbegrenzt gezeigt
   (jetzt höchstens 6 h), Prozessor-Tickzähler (32 Bit) beim Überlauf falsch, „1000 KB“ statt „1,0 MB“. osv,
   Swift-Advisories (Sparkle-Pin sauber), gitleaks sauber.
