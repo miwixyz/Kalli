@@ -20,7 +20,7 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ## Neu in 0.24: Uhr, Wetter und Systemwerte als Widget
 
-Drei neue Widgets im selben Glas-Look wie das Tagesblatt. Die Uhr zeigt Stunde und Minute in LED-Ziffern, außen wandert die Sekunde durch einen Ring aus Punkten. Das Wetter zeigt Temperatur, Wetterlage sowie Höchst- und Tiefstwert, in der mittleren Größe dazu die nächsten fünf Tage. Den Ort tippst du selbst ein, Kalli fragt nicht nach deinem Standort. Die Daten kommen von Open-Meteo, der Dienst erfährt nur den Ort und deine IP-Adresse. Die Systemwerte zeigen, wie ausgelastet dein Mac ist: Prozessor, Arbeitsspeicher, freier Speicherplatz und was gerade durchs Netz geht.
+Drei neue Widgets im selben Glas-Look wie das Tagesblatt. Die Uhr zeigt Stunde und Minute in LED-Ziffern, außen wandert die Sekunde durch einen Ring aus Punkten. Das Wetter zeigt Temperatur, Wetterlage sowie Höchst- und Tiefstwert, in der mittleren Größe dazu die nächsten fünf Tage. Den Ort tippst du selbst ein, Kalli fragt nicht nach deinem Standort. Die Daten kommen von Open-Meteo, der Dienst erfährt nur den Ort und deine IP-Adresse. Die Systemwerte zeigen, wie ausgelastet dein Mac ist: Prozessor, Arbeitsspeicher, freier Speicherplatz und was gerade durchs Netz geht. Und das große Tagesblatt zeigt jetzt drei Termine statt zwei.
 
 ---
 

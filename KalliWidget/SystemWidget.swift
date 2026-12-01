@@ -162,23 +162,29 @@ struct SystemView: View {
         /// 0…1, Punkte-Pegel.
         let pegel: Double
         var zusatz: String?
+        /// Pegel bernsteinfarben: Prozessor/Arbeitsspeicher über 85 %, weniger als 10 % frei.
+        var kritisch = false
     }
 
     private var kacheln: [Kachel] {
         let ram = anteil(entry.ramBelegt, entry.ramGesamt)
         let netz = Systemwerte.teile(entry.netzRein)
         return [
-            Kachel(titel: "CPU", zahl: "\(Int((entry.cpu * 100).rounded()))", einheit: "%", pegel: entry.cpu),
+            Kachel(titel: "CPU", zahl: "\(Int((entry.cpu * 100).rounded()))", einheit: "%", pegel: entry.cpu,
+                   kritisch: entry.cpu > 0.85),
             Kachel(titel: "RAM", zahl: "\(Int((ram * 100).rounded()))", einheit: "%", pegel: ram,
-                   zusatz: Systemwerte.groesseText(Double(entry.ramBelegt))),
+                   zusatz: Systemwerte.groesseText(Double(entry.ramBelegt)), kritisch: ram > 0.85),
             Kachel(titel: "FREI", zahl: Systemwerte.teile(Double(entry.diskFrei)).zahl,
                    einheit: Systemwerte.teile(Double(entry.diskFrei)).einheit,
-                   pegel: 1 - anteil(entry.diskFrei, entry.diskGesamt)),
-            Kachel(titel: "NETZ↓", zahl: netz.zahl, einheit: netz.einheit + "/s",
+                   pegel: 1 - anteil(entry.diskFrei, entry.diskGesamt),
+                   kritisch: entry.diskGesamt > 0 && anteil(entry.diskFrei, entry.diskGesamt) < 0.1),
+            Kachel(titel: "NETZ", zahl: netz.zahl, einheit: netz.einheit + "/s",
                    pegel: Systemwerte.netzPegel(entry.netzRein),
                    zusatz: "↑ " + Systemwerte.rateText(entry.netzRaus)),
         ]
     }
+
+    private static let bernstein = Color(red: 1.0, green: 0.68, blue: 0.28)
 
     private func anteil(_ a: UInt64, _ b: UInt64) -> Double { b > 0 ? min(1, Double(a) / Double(b)) : 0 }
 
@@ -207,7 +213,7 @@ struct SystemView: View {
                     .padding(.top, h * 0.04)
             }
             Spacer(minLength: 0)
-            PunktePegel(anteil: k.pegel, color: color, anzahl: klein ? 8 : 10)
+            PunktePegel(anteil: k.pegel, color: k.kritisch ? Self.bernstein : color, anzahl: klein ? 8 : 10)
                 .frame(height: h * (klein ? 0.09 : 0.06))
         }
         .padding(innen)

@@ -46,7 +46,60 @@ struct ClockView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let s = min(geo.size.width, geo.size.height)
+            if geo.size.width > geo.size.height * 1.5 {
+                // Mittel: Scheibe links, rechts Wochentag, Tag in LED-Ziffern, Monat und Kalenderwoche.
+                HStack(spacing: 0) {
+                    scheibe(geo.size.height)
+                    datum(geo.size.height).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else {
+                scheibe(min(geo.size.width, geo.size.height))
+                    .position(x: geo.size.width / 2, y: geo.size.height / 2)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text(date, style: .time))
+    }
+
+    private static let wochentag: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "de_DE")
+        f.dateFormat = "EEEE"
+        return f
+    }()
+
+    private static let monat: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "de_DE")
+        f.dateFormat = "LLLL yyyy"
+        return f
+    }()
+
+    private func datum(_ h: CGFloat) -> some View {
+        let kal = Calendar(identifier: .iso8601)
+        let tag = Calendar.current.component(.day, from: date)
+        return VStack(alignment: .leading, spacing: h * 0.05) {
+            Text(verbatim: Self.wochentag.string(from: date).uppercased())
+                .font(.system(size: h * 0.09, weight: .semibold, design: .monospaced))
+                .tracking(h * 0.01)
+                .foregroundStyle(color.opacity(0.85))
+            HStack(spacing: h * 0.025) {
+                PunktiSegmentDigit(digit: tag / 10, color: color).frame(width: h * 0.13, height: h * 0.24)
+                PunktiSegmentDigit(digit: tag % 10, color: color).frame(width: h * 0.13, height: h * 0.24)
+            }
+            Text(verbatim: Self.monat.string(from: date).uppercased())
+                .font(.system(size: h * 0.075, weight: .medium, design: .monospaced))
+                .foregroundStyle(color.opacity(0.7))
+            Text(verbatim: "KW \(kal.component(.weekOfYear, from: date))")
+                .font(.system(size: h * 0.075, weight: .medium, design: .monospaced))
+                .foregroundStyle(color.opacity(0.55))
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+    }
+
+    private func scheibe(_ s: CGFloat) -> some View {
+        Group {
             let teile = Calendar.current.dateComponents([.hour, .minute, .second], from: date)
             ZStack {
                 PunktiGlassDisc().frame(width: s * 0.76, height: s * 0.76)
@@ -63,10 +116,7 @@ struct ClockView: View {
                 }
             }
             .frame(width: s, height: s)
-            .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
-        .accessibilityElement()
-        .accessibilityLabel(Text(date, style: .time))
     }
 
     private func ziffern(_ wert: Int, _ s: CGFloat) -> some View {

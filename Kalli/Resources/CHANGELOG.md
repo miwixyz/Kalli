@@ -10,14 +10,20 @@ Drei neue Widgets im Glas-Look: Uhr, Wetter und Systemwerte.
 
 - **Widget „Uhr“** (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, außen wandert die Sekunde als Punkt
   durch einen Ring aus 60 Punkten. Wie oft macOS ein Widget neu zeichnet, entscheidet das System; die Sekunde springt
-  deshalb meist in Schritten von etwa zwei Sekunden.
+  deshalb meist in Schritten von etwa zwei Sekunden. In Mittel stehen daneben Wochentag, Tag, Monat und
+  Kalenderwoche.
 - **Widget „Wetter“** (Klein, Mittel): Temperatur, Ort, Wetterlage, Höchst- und Tiefstwert, im Ring die Stunden des
   Tages, Stunden mit Regen leuchten stärker. Mittel zeigt dazu die nächsten fünf Tage. Den Ort tippst du in der
   Widget-Einstellung ein (Rechtsklick aufs Widget → „Wetter bearbeiten“), Kalli fragt nicht nach deinem Standort. Die
   Daten kommen von Open-Meteo, etwa einmal pro Stunde.
 - **Widget „Systemwerte“** (Klein, Mittel): Prozessorlast, belegter Arbeitsspeicher, freier Speicherplatz und
   Netzwerk-Durchsatz dieses Macs, jede Minute neu. Eigene Spielart des Glas-Looks: vier Glas-Kacheln mit großen
-  LED-Zahlen und einem Punkte-Pegel darunter; beim Netz zeigt der Pegel logarithmisch, wie viel gerade durchgeht. Temperatur und Lüfter gibt macOS einem Widget nicht.
+  LED-Zahlen und einem Punkte-Pegel darunter; beim Netz zeigt der Pegel logarithmisch, wie viel gerade durchgeht.
+  Wird es eng (über 85 % Last bzw. Belegung, weniger als 10 % frei), leuchtet der Pegel bernsteinfarben.
+
+### Geändert
+
+- **Großes Tagesblatt-Widget zeigt drei Termine** statt zwei; die Aufgaben darunter bleiben. Temperatur und Lüfter gibt macOS einem Widget nicht.
 
 ### Datenschutz
 

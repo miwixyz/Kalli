@@ -327,7 +327,7 @@ Hinzufügen: Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **K
   **Kalender** einschalten.
 - Vorbei ist vorbei: Termine, die schon zu Ende sind, und erledigte Aufgaben fehlen im
   Widget. Passt nicht alles hinein, steht in der letzten Zeile „+2“ usw.
-- **Groß** zeigt zwei Termine und darunter **Aufgaben**: die nächsten drei offenen
+- **Groß** zeigt drei Termine (ab 0.24, vorher zwei) und darunter **Aufgaben**: die nächsten drei offenen
   Erinnerungen, egal an welchem Tag. Zuerst kommen überfällige, dann die nach Fälligkeit, zuletzt
   solche ohne Datum. Rechts steht, wann sie fällig sind: „Überfällig“, die Uhrzeit (heute),
   „Morgen“, der Wochentag oder das Datum.
@@ -523,7 +523,8 @@ beide sind ausgereifter und werden gepflegt.
 
 Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** → **Uhr**, **Wetter** oder **Systemwerte**.
 
-- **Uhr** (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, die Sekunde wandert außen im Punktering. Wie oft
+- **Uhr** (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, die Sekunde wandert außen im Punktering.
+  Mittel zeigt daneben Wochentag, Tag, Monat und Kalenderwoche. Wie oft
   das Widget neu gezeichnet wird, entscheidet macOS; die Sekunde springt deshalb meist in Schritten von etwa zwei
   Sekunden.
 - **Wetter** (Klein, Mittel): Temperatur, Ort, Wetterlage, Höchst- und Tiefstwert. Der Ring zeigt die Stunden des
@@ -534,7 +535,8 @@ Rechtsklick auf den Schreibtisch → **Widgets bearbeiten** → **Kalli** → **
     Widget den letzten Stand (höchstens sechs Stunden alt) oder „Kein Wetter“.
 - **Systemwerte** (Klein, Mittel): Prozessorlast, belegter Arbeitsspeicher (wie „Benutzter Speicher“ in der
   Aktivitätsanzeige), freier Speicherplatz auf dem Startvolume (wie im Finder, mit löschbaren Daten) und
-  Netzwerk-Durchsatz, jede Minute neu. Temperatur und Lüfter gibt macOS einem Widget nicht.
+  Netzwerk-Durchsatz, jede Minute neu. Wird es eng (Prozessor oder Arbeitsspeicher über 85 %, weniger als 10 %
+  Speicherplatz frei), leuchtet der Pegel bernsteinfarben. Temperatur und Lüfter gibt macOS einem Widget nicht.
 
 ## Widget „Zeiterfassung“ (ab 0.23)
 

@@ -50,9 +50,9 @@ struct DayPageView: View {
                         .padding(.trailing, pad)
                 }
             default:
-                // Groß (Michael 2026-12-01): zwei Terminzeilen, darunter die nächsten drei Aufgaben
-                // aus Erinnerungen — auch überfällige, kommende und solche ohne Datum.
-                let gap = pad * 0.5, top = h * 0.32, rowsH = h * 0.22
+                // Groß (Michael 2026-12-01): drei Terminzeilen („mindestens drei“, 0.24.0), darunter die nächsten
+                // drei Aufgaben aus Erinnerungen — auch überfällige, kommende und solche ohne Datum.
+                let gap = pad * 0.5, top = h * 0.28, rowsH = h * 0.29
                 VStack(spacing: gap) {
                     HStack(spacing: pad) {
                         PunktiDayDisc(date: entry.date, footer: footer, color: color)
@@ -61,7 +61,7 @@ struct DayPageView: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: top * 0.92)
                     }
-                    rows(count: 2, width: w - 2 * pad, height: rowsH, items: shownEvents)
+                    rows(count: 3, width: w - 2 * pad, height: rowsH, items: shownEvents)
                     taskList(width: w - 2 * pad, height: h - 2 * pad - top - rowsH - 2 * gap)
                 }
                 .padding(pad)
