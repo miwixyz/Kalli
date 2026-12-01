@@ -23,6 +23,8 @@ Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.
 - Widget und Kalli teilen sich einen Ordner (App-Group). Knöpfe im Widget legen dort einen Befehl ab, Kalli prüft ihn
   streng und führt ihn aus. Bewusst keine `kalli://`-Links dafür: Die könnte jede Webseite öffnen (K4 in
   `docs/SECURE-DESIGN.md`).
+- Protokollzeilen je Widget-Knopf (Kategorie `widget-befehl`) und beim Termin-Klick (gefunden, wiederkehrend), ohne
+  Titel. Serientermine öffnet Kalli über Kalenders eigenen Link auf das Vorkommen.
 
 ## [0.22.1] — 2026-12-01
 

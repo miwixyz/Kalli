@@ -58,8 +58,10 @@ enum KalenderWoche {
 
     /// `ical://ekevent/<Start UTC>/<Kennung>?method=show&options=more` – Apples Link auf ein einzelnes Vorkommen.
     static func vorkommenLink(_ event: EKEvent, start: Date) -> URL? {
-        guard let id = event.eventIdentifier,
-              let kennung = id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/?#"))) else { return nil }
+        let erlaubt = CharacterSet.urlPathAllowed.subtracting(CharacterSet(charactersIn: "/?#"))
+        guard let id = event.eventIdentifier, let kennung = id.addingPercentEncoding(withAllowedCharacters: erlaubt) else {
+            return nil
+        }
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.timeZone = TimeZone(identifier: "UTC")
