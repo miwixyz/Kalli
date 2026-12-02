@@ -2,6 +2,19 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.24.1] — 2026-12-02
+
+Wartungs-Release: Der Baustein für Updates (Sparkle) ist auf Version 2.10.1 aktualisiert.
+
+### Behoben
+
+- In seltenen Fällen konnte ein Update zu früh installiert werden, wenn der Ordner mit dem Update Umlaute im Namen
+  hatte. Der Fehler lag in Sparkle und ist dort behoben.
+
+### Intern
+
+- Sparkle 2.10.0 → 2.10.1 (`project.yml`, `Package.resolved`).
+
 ## [0.24.0] — 2026-12-01
 
 Drei neue Widgets im Glas-Look: Uhr, Wetter und Systemwerte.
