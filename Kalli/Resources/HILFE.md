@@ -375,9 +375,27 @@ Symbol im Kalli-Akzent, im Stil der Systemeinstellungen:
 
 | Reiter | Inhalt |
 |---|---|
-| **Kalender** | Berechtigungen · jeder Kalender und jede Erinnerungsliste einzeln ein- und ausblendbar, nach Account gruppiert |
+| **Kalender** | Berechtigungen · jeder Kalender und jede Erinnerungsliste einzeln ein- und ausblendbar, nach Account gruppiert · Kalendergruppen |
 | **Menüleiste** | Anzeige in der Leiste (Symbol, Datum, Format) · Termin in der Leiste · Hinweis vor dem Termin (Mitteilung, Puls) · Vollbild-Hinweis · Aufgaben des Tages |
 | **Ansicht** | Darstellung (Hell/Dunkel, Schriftgröße, Kalenderwochen) · Wochentage hervorheben · Tagesliste · Laufend und kommend · System (Start bei der Anmeldung) |
+
+### Kalendergruppen
+
+Für den schnellen Wechsel zwischen „Arbeit“ und „Privat“, ohne jedes Mal Häkchen zu setzen.
+
+1. Unter Einstellungen → Kalender die Häkchen so setzen, wie die Gruppe aussehen soll.
+2. „Aktuelle Auswahl als neue Gruppe sichern“. Die Gruppe ist sofort aktiv, der Name lässt sich direkt ändern.
+3. Für die nächste Gruppe die Häkchen umsetzen und wieder sichern.
+
+Umschalten: unten im Popover über den Knopf mit dem Gruppennamen, oder bei offenem Popover mit command 1 bis 9
+(command 1 ist die erste Gruppe). Raster, Tagesliste, Leiste und Hinweise zeigen danach nur noch die Kalender
+der Gruppe.
+
+- Häkchen, die du bei aktiver Gruppe änderst, gelten für diese Gruppe mit.
+- „Keine Gruppe“ im Umschalter lässt die Auswahl stehen, ändert aber keine Gruppe mehr mit.
+- Löschen (Papierkorb) entfernt nur die Gruppe, nicht die Kalender.
+- Ein neuer Kalender erscheint in allen Gruppen, bis du ihn dort abwählst.
+- Höchstens neun Gruppen, eine je Taste.
 
 ## Start bei der Anmeldung
 

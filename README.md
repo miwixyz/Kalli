@@ -49,6 +49,7 @@ ansteht, bezahlt das mit Oberfläche.
   Tagesliste mit Terminen und Erinnerungen
 - **Wochentage hervorheben** in einer wählbaren Farbe (z. B. jeder Donnerstag rot)
 - **Kalender und Erinnerungslisten einzeln ein- und ausblendbar**, nach Account gruppiert
+- **Kalendergruppen** („Arbeit“, „Privat“, bis zu neun): Auswahl sichern, umschalten im Popover oder mit command 1–9
 - **Hell/Dunkel** folgt dem System, oder fest per Knopf unten im Popover (System → Hell → Dunkel)
 - **Glas-Sprache der App-Familie** (wie Knippi 0.7.0): ruhig lebender Verlauf als Popover-Hintergrund,
   Kopf- und Fußleiste als schwebende Glaskapseln, Inhalte auf festen Karten, leuchtende Akzent-Pille

@@ -18,7 +18,13 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ---
 
-## Neu in 0.24: Uhr, Wetter und Systemwerte als Widget
+## Neu in 0.25: Kalendergruppen
+
+Wer Arbeit und Privat trennt, setzt die Häkchen jetzt nur noch einmal. In den Einstellungen sicherst du die aktuelle Auswahl deiner Kalender und Erinnerungslisten als Gruppe, zum Beispiel „Arbeit“ und „Privat“, bis zu neun Stück. Umschalten geht mit einem Klick unten im Kalender oder mit ⌘1 bis ⌘9. Monat, Tagesliste, Menüleiste und Hinweise zeigen danach nur noch die Kalender dieser Gruppe. Ein neu hinzugekommener Kalender erscheint in jeder Gruppe, bis du ihn dort abwählst.
+
+---
+
+## Seit 0.24: Uhr, Wetter und Systemwerte als Widget
 
 Drei neue Widgets im selben Glas-Look wie das Tagesblatt. Die Uhr zeigt Stunde und Minute in LED-Ziffern, außen wandert die Sekunde durch einen Ring aus Punkten. Das Wetter zeigt Temperatur, Wetterlage sowie Höchst- und Tiefstwert, in der mittleren Größe dazu die nächsten fünf Tage. Den Ort tippst du selbst ein, Kalli fragt nicht nach deinem Standort. Die Daten kommen von Open-Meteo, der Dienst erfährt nur den Ort und deine IP-Adresse. Die Systemwerte zeigen, wie ausgelastet dein Mac ist: Prozessor, Arbeitsspeicher, freier Speicherplatz und was gerade durchs Netz geht. Und das große Tagesblatt zeigt jetzt drei Termine statt zwei.
 
@@ -138,7 +144,7 @@ Mitteilungen gehen unter, wenn du tief in einer Arbeit steckst. Deshalb kann sic
 | Wissen, wie lange ein Termin noch läuft | Fortschrittsbalken im Fenster, Restzeit in der Leiste |
 | Rechtzeitig erinnert werden | Drei Wege nach Wahl: Mitteilung, pulsierender Punkt in der Leiste, Vollbild-Hinweis. Alle sind ab Werk aus |
 | Die eine wichtige Aufgabe des Tages im Blick behalten | „Die eine Sache“ steht als eigener Eintrag neben dem Datum. Machst du eine Erinnerung zur Sache, verschwindet sie beim Abhaken von selbst |
-| Nur die Kalender sehen, die zählen | Jeder Kalender und jede Erinnerungsliste lässt sich einzeln ausblenden |
+| Nur die Kalender sehen, die zählen | Jeder Kalender und jede Erinnerungsliste lässt sich einzeln ausblenden. Als Gruppe gesichert, wechselst du mit einem Klick oder ⌘1 bis ⌘9 zwischen „Arbeit“ und „Privat“ |
 | Arbeitszeiten pro Projekt festhalten | Reiter „Zeit“ im Popover: Timer starten, pausieren, Kommentar dazu, Übersicht nach Woche oder Monat, Export als CSV oder Markdown. Die laufende Zeit steht in der Menüleiste |
 | Eine App, die aussieht wie macOS selbst | Liquid Glass, Hell und Dunkel nach System oder fest per Knopf |
 

@@ -2,6 +2,19 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.25.0] — 2026-12-03
+
+Kalendergruppen: zwischen „Arbeit“ und „Privat“ mit einem Klick wechseln.
+
+### Neu
+
+- **Kalendergruppen**: Eine Gruppe merkt sich, welche Kalender und Erinnerungslisten abgewählt sind, zum Beispiel
+  „Arbeit“ und „Privat“. Anlegen unter Einstellungen → Kalender → Gruppen („Aktuelle Auswahl als neue Gruppe
+  sichern“), umschalten unten im Popover oder mit command 1 bis 9. Raster, Tagesliste, Leiste und Hinweise folgen
+  sofort. Häkchen in den Einstellungen ändern die gerade aktive Gruppe mit. Ein neu hinzugekommener Kalender
+  erscheint in jeder Gruppe, bis er dort abgewählt wird. Höchstens neun Gruppen. Vorbild: der Menüleisten-Kalender
+  „Practical“.
+
 ## [0.24.1] — 2026-12-02
 
 Wartungs-Release: Der Baustein für Updates (Sparkle) ist auf Version 2.10.1 aktualisiert.

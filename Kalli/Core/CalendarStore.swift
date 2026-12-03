@@ -292,10 +292,10 @@ final class CalendarStore {
         sources = found.sorted {
             ($0.sourceTitle, $0.title) < ($1.sourceTitle, $1.title)
         }
-        prefs.pruneHidden(to: Self.hiddenAfterPrune(
-            prefs.hiddenSourceIDs, found: Set(found.map(\.id)),
-            eventsReadable: CalendarStore.authorization(for: .event) == .fullAccess,
-            remindersReadable: CalendarStore.authorization(for: .reminder) == .fullAccess))
+        // Auswahl und Kalendergruppen (0.25.0) nach derselben Regel bereinigen.
+        prefs.pruneSources(found: Set(found.map(\.id)),
+                           eventsReadable: CalendarStore.authorization(for: .event) == .fullAccess,
+                           remindersReadable: CalendarStore.authorization(for: .reminder) == .fullAccess)
     }
 
     // MARK: - Laden

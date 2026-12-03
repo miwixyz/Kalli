@@ -8,6 +8,8 @@ final class Preferences {
 
     private enum Key {
         static let hidden = "hiddenSourceIDs"
+        static let calendarGroups = "calendarGroups"
+        static let activeCalendarGroup = "activeCalendarGroupID"
         static let showIcon = "showIconInMenuBar"
         static let showDate = "showDateInMenuBar"
         static let showNextEvent = "showNextEventInMenuBar"
@@ -65,6 +67,16 @@ final class Preferences {
     /// IDs ausgeblendeter Kalender und Erinnerungslisten.
     var hiddenSourceIDs: Set<String> {
         didSet { defaults.set(Array(hiddenSourceIDs), forKey: Key.hidden) }
+    }
+
+    /// Kalendergruppen (0.25.0), Logik in `CalendarGroups.swift`.
+    var calendarGroups: [CalendarGroup] {
+        didSet { defaults.set(try? JSONEncoder().encode(calendarGroups), forKey: Key.calendarGroups) }
+    }
+
+    /// Aktive Gruppe, `nil` = keine.
+    var activeCalendarGroupID: String? {
+        didSet { defaults.set(activeCalendarGroupID, forKey: Key.activeCalendarGroup) }
     }
 
     /// Kallis Kopf-Silhouette in der Leiste. Ab Werk an: Sie ist das
@@ -278,6 +290,10 @@ final class Preferences {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         hiddenSourceIDs = Set(defaults.stringArray(forKey: Key.hidden) ?? [])
+        let groups = Self.decodeCalendarGroups(defaults.data(forKey: Key.calendarGroups))
+        calendarGroups = groups
+        let storedActive = defaults.string(forKey: Key.activeCalendarGroup)
+        activeCalendarGroupID = groups.contains { $0.id == storedActive } ? storedActive : nil
         collapsedGroups = Set((defaults.stringArray(forKey: Key.collapsedGroups) ?? [])
             .compactMap(AgendaGroupKind.init(rawValue:)))
         agendaOrder = AgendaGroupKind.normalized(
@@ -335,6 +351,7 @@ final class Preferences {
 
     func setHidden(_ hidden: Bool, for id: String) {
         if hidden { hiddenSourceIDs.insert(id) } else { hiddenSourceIDs.remove(id) }
+        syncActiveCalendarGroup()
     }
 
     /// Entfernt IDs von Kalendern, die es nicht mehr gibt.

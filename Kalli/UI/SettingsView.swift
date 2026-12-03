@@ -94,6 +94,7 @@ private struct SourcesSection: View {
 
         group(title: "Kalender", symbol: "calendar", tint: Theme.accent, kind: .event)
         group(title: "Erinnerungen", symbol: "checklist", tint: Theme.accent, kind: .reminder)
+        CalendarGroupsSettings()
 
         if store.sources.isEmpty {
             // Vorher stand hier eine Frage („fehlt die Berechtigung?"). Der

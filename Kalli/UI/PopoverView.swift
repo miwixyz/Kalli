@@ -565,6 +565,8 @@ extension PopoverView {
             .disabled(!updater.canCheck)
             .help(updater.bereitesUpdate == nil ? "Nach Updates suchen" : "Update ansehen und installieren")
 
+            CalendarGroupSwitcher(size: size)
+
             Spacer()
             Button { NSApplication.shared.terminate(nil) } label: {
                 Text("Beenden")
@@ -580,6 +582,7 @@ extension PopoverView {
         .padding(.horizontal, 4)
         .padding(.vertical, 4)
         .floatingGlassIsland(in: Capsule(style: .continuous))
+        .background { CalendarGroupShortcuts() }
     }
 }
 
