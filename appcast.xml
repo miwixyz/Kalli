@@ -3,6 +3,17 @@
     <channel>
         <title>Kalli</title>
         <item>
+            <title>0.25.0</title>
+            <pubDate>Thu, 03 Dec 2026 17:07:17 +0100</pubDate>
+            <link>https://github.com/miwixyz/Kalli</link>
+            <sparkle:version>159</sparkle:version>
+            <sparkle:shortVersionString>0.25.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><p>Kalendergruppen: zwischen „Arbeit“ und „Privat“ mit einem Klick wechseln.</p><h3>Neu</h3><ul><li><b>Kalendergruppen</b>: Eine Gruppe merkt sich, welche Kalender und Erinnerungslisten abgewählt sind, zum Beispiel „Arbeit“ und „Privat“. Anlegen unter Einstellungen → Kalender → Gruppen („Aktuelle Auswahl als neue Gruppe sichern“), umschalten unten im Popover oder mit command 1 bis 9. Raster, Tagesliste, Leiste und Hinweise folgen sofort. Häkchen in den Einstellungen ändern die gerade aktive Gruppe mit. Ein neu hinzugekommener Kalender erscheint in jeder Gruppe, bis er dort abgewählt wird. Höchstens neun Gruppen. Vorbild: der Menüleisten-Kalender „Practical“.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.25.0/Kalli-0.25.0.zip" length="4886184" type="application/octet-stream" sparkle:edSignature="UgSpgBMbIMqKtal5CbfK/UHNcVdhvQZUYJRF/AgHPSncv/7svdHvFZIGN31lO6ApPjyBE8C7j9oPyOJdzF24Aw=="/>
+        </item>
+        <item>
             <title>0.24.1</title>
             <pubDate>Wed, 02 Dec 2026 11:00:29 +0100</pubDate>
             <link>https://github.com/miwixyz/Kalli</link>
@@ -23,17 +34,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><p>Drei neue Widgets im Glas-Look: Uhr, Wetter und Systemwerte.</p><h3>Neu</h3><ul><li><b>Widget „Uhr“</b> (Klein, Mittel, Groß): Stunde und Minute in LED-Ziffern, außen wandert die Sekunde als Punkt durch einen Ring aus 60 Punkten. Wie oft macOS ein Widget neu zeichnet, entscheidet das System; die Sekunde springt deshalb meist in Schritten von etwa zwei Sekunden. In Mittel stehen daneben Wochentag, Tag, Monat und Kalenderwoche.</li><li><b>Widget „Wetter“</b> (Klein, Mittel): Temperatur, Ort, Wetterlage, Höchst- und Tiefstwert, im Ring die Stunden des Tages, Stunden mit Regen leuchten stärker. Mittel zeigt dazu die nächsten fünf Tage. Den Ort tippst du in der Widget-Einstellung ein (Rechtsklick aufs Widget → „Wetter bearbeiten“), Kalli fragt nicht nach deinem Standort. Die Daten kommen von Open-Meteo, etwa einmal pro Stunde.</li><li><b>Widget „Systemwerte“</b> (Klein, Mittel): Prozessorlast, belegter Arbeitsspeicher, freier Speicherplatz und Netzwerk-Durchsatz dieses Macs, jede Minute neu. Eigene Spielart des Glas-Looks: vier Glas-Kacheln mit großen LED-Zahlen und einem Punkte-Pegel darunter; beim Netz zeigt der Pegel logarithmisch, wie viel gerade durchgeht. Wird es eng (über 85 % Last bzw. Belegung, weniger als 10 % frei), leuchtet der Pegel bernsteinfarben.</li></ul><h3>Geändert</h3><ul><li><b>Großes Tagesblatt-Widget zeigt drei Termine</b> statt zwei; die Aufgaben darunter bleiben.</li><li><b>Termintitel im Tagesblatt-Widget größer</b>, in einer Zeile; ein langer Titel endet mit „…“ statt umzubrechen und kleiner zu werden. Temperatur und Lüfter gibt macOS einem Widget nicht.</li></ul><h3>Datenschutz</h3><ul><li>Das Wetter-Widget ist nach der Update-Prüfung und dem (ab Werk ausgeschalteten) Briefkasten der dritte Netzzugriff. Open-Meteo bekommt den Ortsnamen, die Koordinaten der Ortsmitte und deine IP-Adresse, sonst nichts: keine Kennung, keine Version, keine Termine. Ohne Wetter-Widget auf dem Schreibtisch geht nichts dorthin, auch das Durchblättern der Widget-Auswahl nicht.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.24.0/Kalli-0.24.0.zip" length="4857949" type="application/octet-stream" sparkle:edSignature="aN75PhVTyRCb5uBrDggDhQiX2fCx53bPDt4/qM8TXwVKV1AVmFqtx/fbjvKpxefIUPBltGXN6LBIJm3/R+3mDQ=="/>
-        </item>
-        <item>
-            <title>0.23.0</title>
-            <pubDate>Tue, 01 Dec 2026 11:55:16 +0100</pubDate>
-            <link>https://github.com/miwixyz/Kalli</link>
-            <sparkle:version>148</sparkle:version>
-            <sparkle:shortVersionString>0.23.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><p>Widget für die Zeiterfassung, und das Tagesblatt-Widget lässt sich bedienen.</p><h3>Neu</h3><ul><li><b>Widget „Zeiterfassung“</b> (Klein und Mittel): Das laufende Projekt mit mitlaufender Zeit, dazu Pause bzw. Fortsetzen und Stopp. Mittel zeigt die drei zuletzt genutzten Projekte zum Starten und die Summe von heute.</li><li><b>Tagesblatt-Widget bedienen:</b> In Groß hakst du Aufgaben direkt im Widget ab, und das „+“ öffnet ein kleines Fenster für eine neue Aufgabe mit Tag, Uhrzeit und „Dringend“ (Text eintippen geht in einem Widget nicht). Ein Klick auf einen Termin zeigt in Apple Kalender die Woche des Termins.</li></ul><h3>Geändert</h3><ul><li>Ein Klick auf das Tagesblatt-Widget öffnet Apple Kalender in der Woche statt am Tag.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.23.0/Kalli-0.23.0.zip" length="4782030" type="application/octet-stream" sparkle:edSignature="xSlkv488VTx5UWncJTOUWbKpLmCeSvrQV51TQeEL34/tj3zgf1eODQCVgD2QLj+e2NWUFvmZj1HzYWgUj6FQDA=="/>
         </item>
     </channel>
 </rss>
