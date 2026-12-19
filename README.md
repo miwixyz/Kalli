@@ -85,7 +85,10 @@ ansteht, bezahlt das mit Oberfläche.
   Tagesring mit LED-Tageszahl, anstehende Termine und Aufgaben von heute, in Groß mit Monat und den nächsten
   drei offenen Aufgaben aus Erinnerungen (ab 0.22.0, auch überfällige und kommende). Nur anzeigend,
   liest lokal per EventKit; ab 0.23.0 in Groß Aufgaben abhaken und mit „+“ neu anlegen, Klick auf einen Termin
-  zeigt dessen Woche in Apple Kalender
+  zeigt dessen Woche in Apple Kalender (ab 0.26.0 in datewlr, wenn installiert)
+- **datewlr-Verbindung** (ab 0.26.0) — ist die Kalender-App datewlr installiert, öffnen Widget-Klicks dort statt in
+  Apple Kalender; im Popover per Rechtsklick „In datewlr öffnen“ für Termin oder Tag. Abschaltbar, ohne datewlr
+  unverändert
 - **Widget „Zeiterfassung“** (ab 0.23.0) — Klein und Mittel: laufendes Projekt mit mitlaufender Zeit, Pause, Stopp,
   zuletzt genutzte Projekte zum Starten, Summe von heute. Bedienung über einen gemeinsamen Ordner mit Kalli, nicht
   über Links

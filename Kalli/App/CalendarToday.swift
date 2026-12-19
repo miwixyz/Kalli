@@ -49,6 +49,7 @@ nonisolated enum CalendarToday {
         for candidate in urls {
             if matches(candidate) {
                 log.notice("Widget-Klick: Kalender auf heute")
+                if Datewlr.isPreferred, Datewlr.open(day: Date()) { continue }
                 open()
             } else {
                 // Nur Schema und Host ins Protokoll, nie den Rest (fremde Eingabe).

@@ -472,6 +472,14 @@ private struct PopoverSection: View {
             AgendaOrderEditor()
         }
 
+        if Datewlr.isInstalled {
+            SettingsGroup(title: "datewlr", symbol: "calendar", tint: Theme.accent) {
+                Toggle("Termine in datewlr öffnen", isOn: $prefs.openInDatewlr)
+                SettingsHint("Klicks aufs Widget öffnen datewlr statt Apple Kalender. Im Popover "
+                     + "öffnet ein Rechtsklick auf einen Termin oder Tag „In datewlr öffnen“.")
+            }
+        }
+
         SettingsGroup(title: "Tagesblatt", symbol: "rectangle.portrait.fill", tint: Theme.accent) {
             Toggle("Tagesblatt auf dem Schreibtisch", isOn: $prefs.deskPadEnabled)
             if prefs.deskPadEnabled {

@@ -397,6 +397,17 @@ der Gruppe.
 - Ein neuer Kalender erscheint in allen Gruppen, bis du ihn dort abwählst.
 - Höchstens neun Gruppen, eine je Taste.
 
+### datewlr (ab 0.26)
+
+datewlr ist die große Kalender-App der Familie (Fenster, Tag/Woche/Monat, Termine bearbeiten). Ist sie
+installiert, arbeitet Kalli mit ihr zusammen:
+
+- Klicks aufs Tagesblatt-Widget öffnen datewlr statt Apple Kalender: eine freie Stelle zeigt heute, ein Termin
+  öffnet genau diesen Termin mit Details.
+- Im Popover: Rechtsklick auf einen Termin oder einen Tag im Raster → **In datewlr öffnen**.
+- Abschalten unter Einstellungen → **datewlr** → „Termine in datewlr öffnen“. Dann gilt wieder Apple Kalender.
+  Ohne datewlr gibt es den Abschnitt nicht, und alles bleibt wie bisher.
+
 ## Start bei der Anmeldung
 
 Der Schalter liegt unter **Ansicht**. Kalli fragt dabei nicht sich selbst,

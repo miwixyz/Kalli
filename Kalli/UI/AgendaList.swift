@@ -100,6 +100,11 @@ struct AgendaGroup: View {
                     if item.isReminder && !item.isCompleted {
                         Button("Als eine Sache in die Leiste", systemImage: "scope") { onMakeOneThing?(item) }
                     }
+                    if case .event = item.kind, let start = item.start, Datewlr.isInstalled {
+                        Button("In datewlr öffnen", systemImage: "calendar") {
+                            Datewlr.open(day: start, eventID: Datewlr.split(itemID: item.id).eventID, start: start)
+                        }
+                    }
                 }
         }
     }

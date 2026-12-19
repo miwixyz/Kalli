@@ -41,6 +41,7 @@ Was Kalli liest:
 | Mitteilungen (macOS) | **schreiben**, nur wenn du sie einschaltest | Hinweis vor einem Termin |
 | GitHub (Netz) | **abrufen**, nur für Updates | Nachsehen, ob eine neuere Fassung vorliegt |
 | Gnotchi, Termin (nur auf diesem Mac, ab 0.12.0) | **senden**, nur an ein echtes, signiertes Gnotchi, das Kalli vorher über eine geschützte lokale Verbindung geprüft hat | den nächsten Termin 15 Minuten vor Beginn in der Notch zeigen. Gesendet werden nur Titel (höchstens 200 Zeichen), Beginn und Kalenderfarbe des Termins, den die Menüleiste ohnehin zeigt. Gnotchi speichert ihn nicht. Andere Programme können die Verbindung nicht lesen |
+| datewlr (nur auf diesem Mac, ab 0.26.0) | **öffnen**, nur wenn datewlr installiert ist und du auf das Widget klickst oder „In datewlr öffnen“ wählst; fest an datewlrs App-Kennung gebunden, keine andere App erhält die Adresse | den Tag oder Termin in datewlr zeigen. Übergeben werden nur Datum, die Kennung des Termins und seine Startzeit, kein Titel. datewlr speichert über diesen Weg nichts. Abschaltbar unter Einstellungen → datewlr |
 | Gnotchi (nur auf diesem Mac, ab 0.11.0) | **melden**, nur wenn ein echtes, signiertes Gnotchi ≥ 0.4.0 läuft und dort „Updates der App-Familie“ an ist | „Kalli 0.11.0 bereit“ in der Notch zeigen. Gemeldet werden nur App-Name und Versionsnummer, über eine Systemmeldung, die jedes Programm auf diesem Mac mitlesen kann. Nichts davon verlässt den Mac |
 
 **Was geschrieben wird — vollständig:** das Erledigt-Kennzeichen einer Erinnerung,

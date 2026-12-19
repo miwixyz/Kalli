@@ -220,6 +220,12 @@ final class Preferences {
         didSet { defaults.set(fullScreenBeforeEvent, forKey: Key.fullScreen) }
     }
 
+    /// Termine in datewlr statt Apple Kalender öffnen (Michael 2026-12-19). Ab Werk an, wirkt nur,
+    /// wenn datewlr installiert ist; der Schalter steht deshalb auch nur dann in den Einstellungen.
+    var openInDatewlr: Bool {
+        didSet { defaults.set(openInDatewlr, forKey: Datewlr.prefKey) }
+    }
+
     /// Tagesblatt auf dem Schreibtisch (0.14.0, Michael 2026-11-15). Ab Werk aus: Ein zweites
     /// Fenster wird eingeschaltet, nicht vorausgesetzt — Kalli bleibt sonst, was es war.
     var deskPadEnabled: Bool {
@@ -316,6 +322,7 @@ final class Preferences {
         alertLeadMinutes = defaults.object(forKey: Key.alertLead) as? Int ?? 10
         fullScreenBeforeEvent = defaults.object(forKey: Key.fullScreen) as? Bool ?? false
         deskPadEnabled = defaults.object(forKey: Key.deskPad) as? Bool ?? false
+        openInDatewlr = defaults.object(forKey: Datewlr.prefKey) as? Bool ?? true
         deskPadStyle = DeskPadStyle(rawValue: defaults.object(forKey: Key.deskPadStyle) as? Int ?? 0) ?? .paper
         fullScreenLeadMinutes = defaults.object(forKey: Key.fullScreenLead) as? Int ?? 1
         taskDigestEnabled = defaults.object(forKey: Key.taskDigest) as? Bool ?? false

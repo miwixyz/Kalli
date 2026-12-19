@@ -37,6 +37,7 @@ enum KalenderWoche {
         let kennung = teile.count > 1 ? teile.dropLast().joined(separator: "-") : ""
         let event = kennung.isEmpty ? nil : store.event(withIdentifier: kennung)
         let tag = start ?? event?.startDate ?? Date()
+        if Datewlr.isPreferred, Datewlr.open(day: tag, eventID: kennung.isEmpty ? nil : kennung, start: start) { return }
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: tag)
         let markieren = (event?.hasRecurrenceRules == false) ? (event?.calendarItemExternalIdentifier ?? "") : ""
         let kalender = event?.calendar?.title ?? ""

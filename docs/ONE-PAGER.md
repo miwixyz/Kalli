@@ -18,7 +18,13 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ---
 
-## Neu in 0.25: Kalendergruppen
+## Neu in 0.26: Termine in datewlr öffnen
+
+Kalli arbeitet jetzt mit datewlr zusammen, der großen Kalender-App aus derselben Familie. Ist datewlr installiert, öffnet ein Klick aufs Tagesblatt-Widget datewlr statt Apple Kalender, ein Termin gleich mit seinen Details. Im Kalender öffnet ein Rechtsklick auf einen Termin oder einen Tag „In datewlr öffnen“. Wer lieber bei Apple Kalender bleibt, schaltet das in den Einstellungen ab. Ohne datewlr ändert sich nichts.
+
+---
+
+## Seit 0.25: Kalendergruppen
 
 Wer Arbeit und Privat trennt, setzt die Häkchen jetzt nur noch einmal. In den Einstellungen sicherst du die aktuelle Auswahl deiner Kalender und Erinnerungslisten als Gruppe, zum Beispiel „Arbeit“ und „Privat“, bis zu neun Stück. Umschalten geht mit einem Klick unten im Kalender oder mit ⌘1 bis ⌘9. Monat, Tagesliste, Menüleiste und Hinweise zeigen danach nur noch die Kalender dieser Gruppe. Ein neu hinzugekommener Kalender erscheint in jeder Gruppe, bis du ihn dort abwählst.
 
@@ -145,6 +151,7 @@ Mitteilungen gehen unter, wenn du tief in einer Arbeit steckst. Deshalb kann sic
 | Rechtzeitig erinnert werden | Drei Wege nach Wahl: Mitteilung, pulsierender Punkt in der Leiste, Vollbild-Hinweis. Alle sind ab Werk aus |
 | Die eine wichtige Aufgabe des Tages im Blick behalten | „Die eine Sache“ steht als eigener Eintrag neben dem Datum. Machst du eine Erinnerung zur Sache, verschwindet sie beim Abhaken von selbst |
 | Nur die Kalender sehen, die zählen | Jeder Kalender und jede Erinnerungsliste lässt sich einzeln ausblenden. Als Gruppe gesichert, wechselst du mit einem Klick oder ⌘1 bis ⌘9 zwischen „Arbeit“ und „Privat“ |
+| Einen Termin richtig bearbeiten | Mit datewlr: Klick aufs Widget oder Rechtsklick im Kalender öffnet den Termin dort. Ohne datewlr wie gewohnt Apple Kalender |
 | Arbeitszeiten pro Projekt festhalten | Reiter „Zeit“ im Popover: Timer starten, pausieren, Kommentar dazu, Übersicht nach Woche oder Monat, Export als CSV oder Markdown. Die laufende Zeit steht in der Menüleiste |
 | Eine App, die aussieht wie macOS selbst | Liquid Glass, Hell und Dunkel nach System oder fest per Knopf |
 

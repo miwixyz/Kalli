@@ -119,6 +119,11 @@ struct MonthGrid: View {
                             width: cellW, height: cellH, scale: scale
                         )
                         .onTapGesture { selection = day }
+                        .contextMenu {
+                            if Datewlr.isInstalled {
+                                Button("In datewlr öffnen", systemImage: "calendar") { Datewlr.open(day: day) }
+                            }
+                        }
                         // VoiceOver: ein Tag ist eine auslösbare Schaltfläche mit Datum und Zustand.
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(Self.spoken(day, calendar: calendar,

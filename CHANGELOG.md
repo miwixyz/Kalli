@@ -2,6 +2,16 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.26.0] — 2026-12-19
+
+Zusammenarbeit mit datewlr, der großen Kalender-App der Familie.
+
+### Neu
+
+- **In datewlr öffnen**: Ist datewlr installiert, öffnen Klicks aufs Tagesblatt-Widget datewlr statt Apple
+  Kalender, ein Termin direkt mit Details. Im Popover per Rechtsklick auf Termin oder Tag. Abschaltbar unter
+  Einstellungen → datewlr; ohne datewlr bleibt alles wie bisher.
+
 ## [0.25.0] — 2026-12-03
 
 Kalendergruppen: zwischen „Arbeit“ und „Privat“ mit einem Klick wechseln.
