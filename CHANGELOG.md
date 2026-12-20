@@ -2,6 +2,13 @@
 
 Alle nennenswerten Änderungen an Kalli.
 
+## [0.26.1] — 2026-12-20
+
+### Behoben
+
+- **Klick auf einen Termin im Menüleisten-Fenster** öffnet ihn in datewlr (bisher tat ein Linksklick nichts,
+  nur der Rechtsklick bot „In datewlr öffnen“). Ohne datewlr oder bei abgewähltem Schalter bleibt alles wie bisher.
+
 ## [0.26.0] — 2026-12-19
 
 Zusammenarbeit mit datewlr, der großen Kalender-App der Familie.

@@ -96,6 +96,12 @@ struct AgendaGroup: View {
                       onToggle: { onToggle?(item) })
                 .padding(.vertical, 5)
                 .contentShape(Rectangle())
+                // Klick auf einen Termin öffnet ihn in datewlr (Michael 2026-12-20: „Klick öffnet nichts“). Ohne
+                // datewlr bleibt es wie bisher: kein Klickziel, Erinnerungen hakt weiter nur der Kreis ab.
+                .onTapGesture {
+                    guard case .event = item.kind, let start = item.start, Datewlr.isPreferred else { return }
+                    Datewlr.open(day: start, eventID: Datewlr.split(itemID: item.id).eventID, start: start)
+                }
                 .contextMenu {
                     if item.isReminder && !item.isCompleted {
                         Button("Als eine Sache in die Leiste", systemImage: "scope") { onMakeOneThing?(item) }

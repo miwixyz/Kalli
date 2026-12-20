@@ -20,7 +20,7 @@ Mehr will Kalli nicht sein. Wer nur wissen will, welcher Tag heute ist und was a
 
 ## Neu in 0.26: Termine in datewlr öffnen
 
-Kalli arbeitet jetzt mit datewlr zusammen, der großen Kalender-App aus derselben Familie. Ist datewlr installiert, öffnet ein Klick aufs Tagesblatt-Widget datewlr statt Apple Kalender, ein Termin gleich mit seinen Details. Im Kalender öffnet ein Rechtsklick auf einen Termin oder einen Tag „In datewlr öffnen“. Wer lieber bei Apple Kalender bleibt, schaltet das in den Einstellungen ab. Ohne datewlr ändert sich nichts.
+Kalli arbeitet jetzt mit datewlr zusammen, der großen Kalender-App aus derselben Familie. Ist datewlr installiert, öffnet ein Klick aufs Tagesblatt-Widget datewlr statt Apple Kalender, ein Termin gleich mit seinen Details. Im Kalender öffnet ein Klick einen Termin direkt in datewlr, ein Rechtsklick auf einen Tag zeigt „In datewlr öffnen“. Wer lieber bei Apple Kalender bleibt, schaltet das in den Einstellungen ab. Ohne datewlr ändert sich nichts.
 
 ---
 
