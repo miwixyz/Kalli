@@ -3,6 +3,17 @@
     <channel>
         <title>Kalli</title>
         <item>
+            <title>0.26.1</title>
+            <pubDate>Sun, 20 Dec 2026 10:33:43 +0100</pubDate>
+            <link>https://github.com/miwixyz/Kalli</link>
+            <sparkle:version>163</sparkle:version>
+            <sparkle:shortVersionString>0.26.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Klick auf einen Termin im Menüleisten-Fenster</b> öffnet ihn in datewlr (bisher tat ein Linksklick nichts, nur der Rechtsklick bot „In datewlr öffnen“). Ohne datewlr oder bei abgewähltem Schalter bleibt alles wie bisher.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.26.1/Kalli-0.26.1.zip" length="4897809" type="application/octet-stream" sparkle:edSignature="x00s8MieLuqLmZqJia9v3jDjliU7lETSdOjCaBuWb4V1osr7Ur0LVUl1tlrSW79hsanJzDY6Gy3BJkkGHBybCw=="/>
+        </item>
+        <item>
             <title>0.26.0</title>
             <pubDate>Sat, 19 Dec 2026 15:47:14 +0100</pubDate>
             <link>https://github.com/miwixyz/Kalli</link>
@@ -23,17 +34,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <description><![CDATA[<meta charset="utf-8"><p>Kalendergruppen: zwischen „Arbeit“ und „Privat“ mit einem Klick wechseln.</p><h3>Neu</h3><ul><li><b>Kalendergruppen</b>: Eine Gruppe merkt sich, welche Kalender und Erinnerungslisten abgewählt sind, zum Beispiel „Arbeit“ und „Privat“. Anlegen unter Einstellungen → Kalender → Gruppen („Aktuelle Auswahl als neue Gruppe sichern“), umschalten unten im Popover oder mit command 1 bis 9. Raster, Tagesliste, Leiste und Hinweise folgen sofort. Häkchen in den Einstellungen ändern die gerade aktive Gruppe mit. Ein neu hinzugekommener Kalender erscheint in jeder Gruppe, bis er dort abgewählt wird. Höchstens neun Gruppen. Vorbild: der Menüleisten-Kalender „Practical“.</li></ul>]]></description>
             <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.25.0/Kalli-0.25.0.zip" length="4886184" type="application/octet-stream" sparkle:edSignature="UgSpgBMbIMqKtal5CbfK/UHNcVdhvQZUYJRF/AgHPSncv/7svdHvFZIGN31lO6ApPjyBE8C7j9oPyOJdzF24Aw=="/>
-        </item>
-        <item>
-            <title>0.24.1</title>
-            <pubDate>Wed, 02 Dec 2026 11:00:29 +0100</pubDate>
-            <link>https://github.com/miwixyz/Kalli</link>
-            <sparkle:version>157</sparkle:version>
-            <sparkle:shortVersionString>0.24.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<meta charset="utf-8"><p>Wartungs-Release: Der Baustein für Updates (Sparkle) ist auf Version 2.10.1 aktualisiert.</p><h3>Behoben</h3><ul><li>In seltenen Fällen konnte ein Update zu früh installiert werden, wenn der Ordner mit dem Update Umlaute im Namen hatte. Der Fehler lag in Sparkle und ist dort behoben.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Kalli/releases/download/v0.24.1/Kalli-0.24.1.zip" length="4861168" type="application/octet-stream" sparkle:edSignature="VCO0iPNRrRliBYJOS1UGoVJTT93yWkHrhSnD2/j/Mi/fd+H+o7PFHBUm6HbAfiKtUb2Rzo8nbr0d8+N//LwzDA=="/>
         </item>
     </channel>
 </rss>
